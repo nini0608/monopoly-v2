@@ -64,6 +64,8 @@ input,select{width:100%;border:1px solid var(--line);background:#fff;padding:8px
 .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;padding-top:20px}
 .res li,.res button{display:flex;gap:12px;align-items:center;border-radius:16px;padding:11px 14px;text-align:left;box-shadow:inset 0 0 0 1px var(--line);background:#fff;line-height:1.4;color:var(--mut)}.res .tok{width:48px;flex:none}.res strong{display:block;color:var(--ink);font-size:18px}.res .up{background:color-mix(in srgb,var(--acc) 16%,#fff);box-shadow:none;color:var(--ink)}
 .why{background:var(--soft);border-radius:14px;padding:13px 18px;margin-top:18px}
+.hid{text-align:center;font-size:clamp(20px,2vw,28px);padding:26px 18px 16px;color:var(--mut)}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px;padding:0 clamp(18px,2.600vw,38px)}.who li{display:flex;align-items:center;gap:16px;background:var(--soft);border-radius:20px;padding:16px}.who .tok{width:76px;flex:none}.who span{flex:1;line-height:1.25;color:var(--mut)}.who strong{display:block;font-size:clamp(28px,2.900vw,44px);color:var(--ink)}.who em{font-style:normal;color:var(--ok);font-size:18px}.who button{background:#fff;padding:0 12px;font-size:15px}
 /* 隊伍面板 */
 #side{background:#fff;border-radius:22px;padding:16px;display:grid;gap:12px}
 #room{display:flex;align-items:center;justify-content:space-between;gap:10px;line-height:1.35;color:var(--mut);padding:0 4px}#room b{font-size:36px;line-height:1.1;color:var(--ink);letter-spacing:.08em}#room button{margin-top:4px;font-size:15px;min-height:44px}
@@ -690,10 +692,10 @@ const isOn=p=>p.on!==false;
 const board=()=>{const m=new Map();BANK.forEach(q=>{const c=m.get(q.cat)||{cat:q.cat,ty:q.ty,cells:[0,0,0,0,0]};c.cells[q.lv]=S.cells.includes(q.cat+q.lv)?0:1;m.set(q.cat,c)});return [...m.values()]};
 const left=()=>board().some(c=>c.cells.some(Boolean));
 function publish(){if(!net()||pubT)return;pubT=setTimeout(()=>{pubT=0;if(!net())return;
-  DB.set(path('state'),{skin:SKIN,title:'百萬擂台',phase:S.phase,shop:!!S.shop,turn:S.turn,n:S.n+1,max:S.max,t:Date.now(),
+  DB.set(path('state'),{skin:SKIN,title:'百萬擂台',phase:S.phase,one:!!S.one,shop:!!S.shop,turn:S.turn,n:S.n+1,max:S.max,t:Date.now(),
     teams:S.teams.map(t=>({name:t.name,rung:t.rung,score:t.score,coin:t.coin,life:t.life,stars:0,pos:0})),
     pick:S.phase==='play'&&!Q?board().map(c=>({cat:c.cat,color:TY[c.ty].c,cells:c.cells})):null,
-    q:Q?{id:Q.id,tag:Q.q.cat,val:Q.v,color:TY[Q.q.ty].c,text:Q.q.q,opts:Q.opts||null,open:Q.open,correct:Q.open?null:Q.opts?Q.ci:null,cut:Q.cut,poll:Q.poll,note:Q.open?'':Q.q.note,gain:Q.gain||null,pay:Q.pay||null,dbl:!!Q.dbl,only:!!Q.only,again:!Q.open&&canRetry()}:null})
+    q:Q?{id:Q.id,tag:Q.q.cat,val:Q.v,color:TY[Q.q.ty].c,text:Q.q.q,opts:Q.opts||null,open:Q.open,correct:Q.open?null:Q.opts?Q.ci:null,cut:Q.cut,poll:Q.poll,note:Q.open?'':Q.q.note,gain:Q.gain||null,pay:Q.pay||null,dbl:!!Q.dbl,only:!!Q.only,who:Q.who,help:!!Q.help,again:!Q.open&&canRetry()}:null})
     .catch(()=>toast('同步失敗，請檢查網路或 Firebase 規則'))},50)}
 
 /* ---------- 舞台 ---------- */
@@ -704,7 +706,7 @@ $('steps').innerHTML=PTS.map((p,i)=>`<div class="stp ${i===10?'top':''}" style="
 function skin(k){SKIN=SKINS[k]?k:'pets';document.documentElement.dataset.skin=SKIN;$('sky').innerHTML=scene(SKIN);const H=$('hero');if(H)H.firstChild.outerHTML=scene(SKIN)}
 function pawns(){const box=$('pawns');if(box.children.length!==S.teams.length||box.dataset.k!==SKIN){box.dataset.k=SKIN;box.innerHTML=S.teams.map((t,i)=>`<div class="pawn" title="${esc(t.name)}">${tokSVG(i)}</div>`).join('')}
   const seen={};S.teams.forEach((t,i)=>{const k=seen[t.rung]=(seen[t.rung]??-1)+1,e=box.children[i];e.style.left=pX(t.rung)-.4+(k%2?4.500:0)+'%';e.style.bottom=hgt(t.rung)+(k>>1)*8.8+'%';e.classList.toggle('cur',i===S.turn&&S.phase==='play');e.style.zIndex=9-k});const mx=Math.max(0,...S.teams.map(t=>t.rung));document.querySelectorAll('.stp').forEach((e,i)=>e.classList.toggle('lit',i>0&&i<=mx))}
-function memState(k,p){if(!isOn(p))return['off','離線'];if(p.vis===false)return['away','離開畫面'];if(Q&&Q.open&&Q.opts)return Q.live[k]?['done','已作答']:['w','作答中'];return['','']}
+function memState(k,p){if(!isOn(p))return['off','離線'];if(p.vis===false)return['away','離開畫面'];if(Q&&Q.open&&Q.opts&&Q.who&&!isPick(k))return['',''];if(Q&&Q.open&&Q.opts)return Q.live[k]?['done','已作答']:['w','作答中'];return['','']}
 function side(){
   $('room').hidden=!net();if(net())$('room').innerHTML=`<span>房間代碼<br><b>${esc(S.room)}</b></span><span>${Object.values(P).filter(isOn).length} 人在線<br><button class="ghost" id="qrb">加入畫面</button></span>`;
   $('teams').innerHTML=S.teams.map((t,i)=>`<div class="tm ${i===S.turn&&S.phase==='play'?'on':''}"><div class="th">${tokSVG(i)}<strong>${esc(t.name)}</strong><span><button data-adj="${i}" data-d="-1" aria-label="${esc(t.name)}扣到下一階">−</button>${fmt(t.score)}<button data-adj="${i}" data-d="1" aria-label="${esc(t.name)}加到上一階">+</button></span></div><div class="pg"><i style="width:${t.rung*10}%"></i></div>${S.shop?`<div class="inv"><span class="c">${COIN}${t.coin}</span>${TOOLS.filter(x=>t.life[x.k]).map(x=>`<span title="${x.n}">${x.i}${t.life[x.k]}</span>`).join('')}</div>`:''}${net()?`<ul class="mem">${inTeam(i).map(([k,p])=>{const[c,l]=memState(k,p);return `<li class="${c}">${esc(p.seat)} ${esc(p.name)} ${l}</li>`}).join('')||'<li class="off">還沒有人加入</li>'}</ul>`:''}</div>`).join('')||'<p>開始遊戲後，這裡會即時顯示每一隊的學生。</p>'}
@@ -722,24 +724,32 @@ function ask(cat,v){if(Q||S.phase!=='play'||!board().some(c=>c.cat===cat&&c.cell
 const spare=()=>{const L=VAL.indexOf(Q.v);return shuffle(BANK.map((q,i)=>q.cat===Q.q.cat&&q.a&&!S.used.includes(i)&&!S.cells.includes(q.cat+q.lv+'!')?i:-1).filter(i=>i>=0)).sort((a,b)=>Math.abs(BANK[a].lv-L)-Math.abs(BANK[b].lv-L))[0]};
 const canRetry=()=>!!(S.shop&&Q&&Q.opts&&!Q.open&&S.teams[S.turn].life.retry>0&&(Q.solo?!Q.win.includes(S.turn):Q.lost)&&spare()!==undefined);
 function retry(){if(!canRetry())return;const ix=spare(),v=Q.v,t=S.teams[S.turn];if(Q.solo)settle();t.life.retry--;Q=null;toast(t.name+'使用「再挑戰卡」！');openQ(ix,v,true)}
+/* 每隊隨機抽一人：先從本局被抽到最少次的在線隊員裡抽 */
+const isPick=k=>!!Q.who&&Object.values(Q.who).some(w=>w.k===k);
+function draw1(i,not){const m=inTeam(i).filter(([k,p])=>isOn(p)&&k!==not);if(!m.length)return null;const on=m.filter(([,p])=>p.vis!==false),pool=on.length?on:m,c=k=>S.drawn[k]||0,lo=Math.min(...pool.map(([k])=>c(k))),[k,p]=shuffle(pool.filter(([k])=>c(k)===lo))[0];S.drawn[k]=c(k)+1;return{k,n:p.name,s:p.seat}}
+function redraw(i){const w=Q&&Q.open&&Q.who&&Q.who['t'+i];if(!Q||!Q.open||!Q.who||w&&Q.live[w.k])return;const n=draw1(i,w&&w.k);if(!n)return toast('這隊沒有其他人在線');Q.who['t'+i]=n;save();$('qb').innerHTML=qbody();side();publish();toast(S.teams[i].name+'改由 '+n.n+' 作答');if(S.mode==='demo')botAnswer(n.k)}
+const need1=()=>Q.who?Object.values(Q.who).map(w=>w.k):Object.entries(P).filter(([,p])=>isOn(p)).map(([k])=>k);
 function openQ(ix,val,only){const q=BANK[ix];S.used.push(ix);undo=[];const opts=q.a?shuffle([q.a,...q.w]):null;
-  Q={id:'q'+Date.now(),q,v:val,only,opts,ci:opts?opts.indexOf(q.a):-1,open:true,cut:null,poll:null,live:{},left:S.timer,win:[]};
+  Q={id:'q'+Date.now(),q,v:val,only,opts,ci:opts?opts.indexOf(q.a):-1,open:true,cut:null,poll:null,live:{},left:S.timer,win:[],who:null,help:false,show:false};
+  if(S.one&&net()&&opts){Q.who={};S.teams.forEach((t,i)=>{if(only&&i!==S.turn)return;const w=draw1(i);if(w)Q.who['t'+i]=w})}
   save();render();drawQ();tickStart();
-  if(net()&&opts){offA=DB.on(path('answers/'+Q.id),v=>{if(!Q||!Q.open)return;Q.live=v||{};side();const L=$('cnt');if(L)L.textContent=count();
-    const on=Object.entries(P).filter(([,p])=>isOn(p));clearTimeout(autoT);if(on.length&&on.every(([k])=>Q.live[k]))autoT=setTimeout(reveal,1200)});if(S.mode==='demo')botAnswer()}}
-const count=()=>{const on=Object.entries(P).filter(([,p])=>isOn(p));return `${on.filter(([k])=>Q.live[k]).length} / ${on.length} 人已作答`};
+  if(net()&&opts){offA=DB.on(path('answers/'+Q.id),v=>{if(!Q||!Q.open)return;Q.live=v||{};side();const L=$('cnt');if(L)L.textContent=count();if(Q.who&&!Q.show)$('qb').innerHTML=qbody();
+    const on=need1();clearTimeout(autoT);if(on.length&&on.every(k=>Q.live[k]))autoT=setTimeout(reveal,1200)});if(S.mode==='demo')botAnswer()}}
+const count=()=>{const on=need1();return `${on.filter(k=>Q.live[k]).length} / ${on.length} 人已作答`};
 const LK=['half','poll','time','double'];
-const lifeBtns=t=>LK.filter(k=>(k==='time'?S.timer:k==='double'?S.shop:Q.opts&&net())).map(k=>`<button class="ghost" data-life="${k}" ${t.life[k]>0&&!(k==='double'&&Q.dbl)&&!(k==='half'&&Q.cut)?'':'disabled'}>${TOOL[k].i}${TOOL[k].n}<span>${t.life[k]}</span></button>`).join('');
+const lifeBtns=t=>LK.filter(k=>(k==='time'?S.timer:k==='double'?S.shop:Q.opts&&net())).map(k=>`<button class="ghost" data-life="${k}" ${t.life[k]>0&&!(k==='double'&&Q.dbl)&&!(k==='half'&&Q.cut)&&!(k==='poll'&&Q.help)?'':'disabled'}>${TOOL[k].i}${TOOL[k].n}<span>${t.life[k]}</span></button>`).join('');
+function qbody(){if(Q.who&&!Q.show)return `<p class="hid">題目只出現在這幾位同學的平板上</p><ul class="who">${S.teams.map((t,i)=>{const w=Q.who['t'+i];return Q.only&&i!==S.turn?'':`<li>${tokSVG(i)}<span>${esc(t.name)}<strong>${w?esc(w.n):'沒有人在線'}</strong></span>${w&&Q.live[w.k]?'<em>已作答</em>':`<button class="ghost" data-re="${i}">換人</button>`}</li>`}).join('')}</ul>`;
+  return `<h2 class="qt en${Q.q.q.length>90?' lg':''}">${esc(Q.q.q).replace(/ {2,}(?=B:)/g,'\n')}</h2>${Q.opts?`<ul class="ops en">${Q.opts.map((o,i)=>`<li data-x="${i}"><b>${'ABCD'[i]}</b>${esc(o)}<em></em></li>`).join('')}</ul>`:''}`}
 function drawQ(){const t=S.teams[S.turn],solo=!net();
-  $('q').innerHTML=`<div class="qh" style="--c:${TY[Q.q.ty].c}"><span class="tag">${GL[Q.q.cat]||GL["單字"]}${esc(Q.q.cat)}<em>${fmt(Q.v)} 分</em></span><span>${Q.opts?`全班一起作答，${Q.only?`${esc(t.name)}再挑戰，這題只有${esc(t.name)}計分`:`${esc(t.name)}過關得 ${fmt(Q.v)} 分，其他隊得一半`}`:`${esc(t.name)}單獨挑戰，成功得 ${fmt(Q.v)} 分`}</span><span id="time"></span></div>
-<h2 class="qt en${Q.q.q.length>90?' lg':''}">${esc(Q.q.q).replace(/ {2,}(?=B:)/g,'\n')}</h2>${Q.opts?`<ul class="ops en">${Q.opts.map((o,i)=>`<li data-x="${i}"><b>${'ABCD'[i]}</b>${esc(o)}<em></em></li>`).join('')}</ul>`:''}
-<div id="aft">${Q.opts?`<div class="acts">${solo?'':`<strong id="cnt">${count()}</strong>`}<button class="go" data-do="reveal">公布答案</button>${S.timer?`<button class="ghost" data-do="again2">重新倒數</button>`:""}<span id="lfs" style="display:contents">${lifeBtns(t)}</span></div>`:`<div class="acts"><button class="go" data-do="win">挑戰成功</button><button class="ghost" data-do="lose">沒成功，換下一隊</button>${S.timer?`<button class="ghost" data-do="again2">重新倒數</button>`:""}<span id="lfs" style="display:contents">${lifeBtns(t)}</span></div>`}</div>`;clock()}
+  $('q').innerHTML=`<div class="qh" style="--c:${TY[Q.q.ty].c}"><span class="tag">${GL[Q.q.cat]||GL["單字"]}${esc(Q.q.cat)}<em>${fmt(Q.v)} 分</em></span><span>${Q.opts?`${Q.who?'每隊抽一人作答':'全班一起作答'}，${Q.only?`${esc(t.name)}再挑戰，這題只有${esc(t.name)}計分`:`${esc(t.name)}過關得 ${fmt(Q.v)} 分，其他隊得一半`}`:`${esc(t.name)}單獨挑戰，成功得 ${fmt(Q.v)} 分`}</span><span id="time"></span></div>
+<div id="qb">${qbody()}</div>
+<div id="aft">${Q.opts?`<div class="acts">${solo?'':`<strong id="cnt">${count()}</strong>`}<button class="go" data-do="reveal">公布答案</button>${Q.who?'<button class="ghost" data-do="showq">大螢幕顯示題目</button>':''}${S.timer?`<button class="ghost" data-do="again2">重新倒數</button>`:""}<span id="lfs" style="display:contents">${lifeBtns(t)}</span></div>`:`<div class="acts"><button class="go" data-do="win">挑戰成功</button><button class="ghost" data-do="lose">沒成功，換下一隊</button>${S.timer?`<button class="ghost" data-do="again2">重新倒數</button>`:""}<span id="lfs" style="display:contents">${lifeBtns(t)}</span></div>`}</div>`;clock()}
 function clock(){const e=$('time');if(e&&Q){if(!S.timer||!Q.open)e.innerHTML='';else{if(!e.firstChild)e.innerHTML='<svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="33"/><circle cx="38" cy="38" r="33" pathLength="100" stroke-dasharray="100"/></svg><span></span>';e.lastChild.textContent=Q.left;e.querySelectorAll('circle')[1].style.strokeDashoffset=100-Math.min(1,Q.left/S.timer)*100}e.classList.toggle('low',Q.left<=5)}}
 function tickStart(){clearInterval(tid);if(!S.timer)return;tid=setInterval(()=>{if(!Q||!Q.open)return clearInterval(tid);Q.left--;clock();if(Q.left<=0){clearInterval(tid);if(Q.opts)reveal();else toast('時間到！可以判定，或按「重新倒數」再挑戰一次')}},1000)}
 function life(k){const t=S.teams[S.turn];if(k==='retry')return retry();if(!Q||!Q.open||!LK.includes(k)||!(t.life[k]>0))return;
   if(!Q.opts&&(k==='half'||k==='poll'))return;if(k==='half'&&Q.cut||k==='double'&&(Q.dbl||!S.shop)||k==='time'&&!S.timer)return;
   if(k==='half')Q.cut=shuffle([0,1,2,3].filter(i=>i<Q.opts.length&&i!==Q.ci)).slice(0,Math.max(1,Q.opts.length-2));
-  if(k==='poll'){const n=Q.opts.map(()=>0);Object.values(Q.live).forEach(a=>a&&n[a.o]!==undefined&&n[a.o]++);const s=n.reduce((a,b)=>a+b,0);if(s<3)return toast('至少要 3 個人作答後才能看');Q.poll=n.map(x=>Math.round(x/s*100))}
+  if(k==='poll'&&Q.who){if(Q.help)return;Q.help=true}else if(k==='poll'){const n=Q.opts.map(()=>0);Object.values(Q.live).forEach(a=>a&&n[a.o]!==undefined&&n[a.o]++);const s=n.reduce((a,b)=>a+b,0);if(s<3)return toast('至少要 3 個人作答後才能看');Q.poll=n.map(x=>Math.round(x/s*100))}
   if(k==='time'){const z=Q.left<=0;Q.left=Math.max(0,Q.left)+15;clock();if(z)tickStart()}
   if(k==='double')Q.dbl=true;
   t.life[k]--;save();toast(t.name+'使用「'+TOOL[k].n+'」'+(k==='time'||k==='double'?'！':'，結果只顯示在該隊手機'));$('lfs').innerHTML=lifeBtns(t);side();publish()}
@@ -750,16 +760,16 @@ function pay(i,pass){if(!S.shop||(Q.only&&i!==S.turn))return 0;const f=20+10*Mat
 function settle(){S.teams.forEach((t,i)=>{const w=Q.win.includes(i);if(w)up(i);pay(i,w)})}
 function setS(t,n){t.score=Math.max(0,Math.min(1e6,n));t.rung=rungOf(t.score)}
 function up(i){const t=S.teams[i],b=t.score;setS(t,b+worth(i));return t.score-b}
-function reveal(){if(!Q||!Q.open||!Q.opts)return;close();
+function reveal(){if(!Q||!Q.open||!Q.opts)return;close();if(Q.who&&!Q.show){Q.show=true;$('qb').innerHTML=qbody()}
   document.querySelectorAll('.ops li').forEach(e=>{const i=+e.dataset.x;e.className=i===Q.ci?'right':'dim';if(net())e.lastChild.textContent=Object.values(Q.live).filter(a=>a&&+a.o===i).length+' 人'});
   const why=Q.q.note?`<p class="why">${esc(Q.q.note)}</p>`:'';
   if(!net()){Q.solo=true;$('aft').innerHTML=why+`<p style="margin-top:16px"><strong>點選答對的隊伍</strong></p><div class="res">${S.teams.map((t,i)=>`<button data-win="${i}" aria-pressed="false">${tokSVG(i)}<span><strong>${esc(t.name)}</strong>得 ${fmt(worth(i))} 分</span></button>`).join('')}</div><div class="acts"><button class="go" data-do="next">繼續</button><span id="rt">${canRetry()?`<button class="ghost" data-life="retry">${TOOL.retry.i}使用再挑戰卡</button>`:''}</span></div>`;return}
   let bad=0,all=0;
-  const rows=S.teams.map((t,i)=>{const m=inTeam(i).filter(([k,p])=>isOn(p)||Q.live[k]);let r=0;
+  const rows=S.teams.map((t,i)=>{const w=Q.who&&Q.who['t'+i],m=inTeam(i).filter(([k,p])=>Q.who?w&&w.k===k:isOn(p)||Q.live[k]);let r=0;
     m.forEach(([k,p])=>{const a=Q.live[k],ok=!!a&&+a.o===Q.ci,s=S.stats[k]||(S.stats[k]={n:0,r:0,blank:0,seat:p.seat,name:p.name,team:i});s.name=p.name;s.team=i;s.n++;if(ok){s.r++;r++}else if(!a)s.blank++;all++;if(!ok)bad++});
-    const pass=m.length>0&&r*2>=m.length,g=pass?up(i):0,c=m.length?pay(i,pass):0;return{t,i,r,m:m.length,pass,g,c}});Q.lost=!rows[S.turn].pass;
+    const pass=m.length>0&&r*2>=m.length,g=pass?up(i):0,c=m.length?pay(i,pass):0;return{t,i,r,m:m.length,pass,g,c,w}});Q.lost=!rows[S.turn].pass;
   if(all)S.miss[Q.q.q]={bad,all,a:Q.q.a};Q.gain=rows.map(r=>r.g);Q.pay=rows.map(r=>r.c);
-  $('aft').innerHTML=why+`<ul class="res">${rows.map(x=>`<li class="${x.pass?'up':''}">${tokSVG(x.i)}<span><strong>${esc(x.t.name)} ${x.r}/${x.m} 人答對</strong>${Q.only&&x.i!==S.turn?'這題不計分':x.pass?(x.g?`過關，得 ${fmt(x.g)} 分${Q.dbl&&x.i===S.turn?'（雙倍）':''}`:'過關，已經登頂'):x.m?'未達一半，不得分':'沒有隊員在線'}${x.c?`<br>金幣 +${x.c}`:''}</span></li>`).join('')}</ul><div class="acts"><button class="go" data-do="next">繼續</button>${canRetry()?`<button class="ghost" data-life="retry">${TOOL.retry.i}使用再挑戰卡</button>`:''}</div>`;
+  $('aft').innerHTML=why+`<ul class="res">${rows.map(x=>`<li class="${x.pass?'up':''}">${tokSVG(x.i)}<span><strong>${esc(x.t.name)} ${Q.who?(x.w?esc(x.w.n)+(x.r?' 答對':Q.live[x.w.k]?' 答錯':' 沒作答'):''):`${x.r}/${x.m} 人答對`}</strong>${Q.only&&x.i!==S.turn?'這題不計分':x.pass?(x.g?`過關，得 ${fmt(x.g)} 分${Q.dbl&&x.i===S.turn?'（雙倍）':''}`:'過關，已經登頂'):x.m?(Q.who?'不得分':'未達一半，不得分'):'沒有隊員在線'}${x.c?`<br>金幣 +${x.c}`:''}</span></li>`).join('')}</ul><div class="acts"><button class="go" data-do="next">繼續</button>${canRetry()?`<button class="ghost" data-life="retry">${TOOL.retry.i}使用再挑戰卡</button>`:''}</div>`;
   save();side();publish()}
 function next(){if(!Q)return;if(Q.solo)settle();const top=S.teams.some(t=>t.rung>=10);
   Q=null;S.n++;S.turn=(S.turn+1)%S.teams.length;save();
@@ -795,7 +805,7 @@ async function joinUI(){modal(`<h2>用手機加入擂台</h2><p>掃描 QR code�
 /* ---------- 示範：模擬學生 ---------- */
 function demoBots(){const N='小明 小華 小美 小強 小安 小玲 小傑 小婷 小宇 小晴 小文 小凱 小雯 小豪 小恩 小潔 小睿 小晨 小希 小樂 小庭 小言 小光 小雅'.split(' ');bots=[];
   for(let i=0;i<S.teams.length*4;i++){const seat=i+2,k='s'+seat;bots.push({k,skill:.45+(i*7%11)/22,off:i===6,away:i===9});DB.set(path('players/'+k),{seat:String(seat),name:N[i%24],team:i%S.teams.length,on:i!==6,vis:i!==9})}}
-function botAnswer(){const id=Q.id,ci=Q.ci,n=Q.opts.length;bots.forEach(b=>{if(b.off||(b.away&&Math.random()<.6))return;setTimeout(()=>{if(Q&&Q.id===id&&Q.open)DB.set(path('answers/'+id+'/'+b.k),{o:Math.random()<b.skill?ci:(ci+1+(Math.random()*(n-1)|0))%n,t:Date.now()})},1500+Math.random()*11000)})}
+function botAnswer(one){const id=Q.id,ci=Q.ci,n=Q.opts.length;bots.forEach(b=>{if(one?b.k!==one:Q.who&&!isPick(b.k))return;if(b.off||(b.away&&Math.random()<.6))return;setTimeout(()=>{if(Q&&Q.id===id&&Q.open)DB.set(path('answers/'+id+'/'+b.k),{o:Math.random()<b.skill?ci:(ci+1+(Math.random()*(n-1)|0))%n,t:Date.now()})},1500+Math.random()*11000)})}
 const kid=new Map();
 addEventListener('message',async e=>{const f=$('phf'),m=e.data;if(!f||e.source!==f.contentWindow||!m||S.mode!=='demo'||!DB)return;const post=x=>f.contentWindow&&f.contentWindow.postMessage(x,'*');
   if(m.op==='hello'){kid.forEach(o=>o());kid.clear();return post({op:'init',room:S.room})}
@@ -814,18 +824,19 @@ function setup(){detach();clearInterval(tid);clearTimeout(autoT);Q=null;S.phase=
 <div class="row"><label class="f">題庫<select id="sB">${bankOpts()}</select></label>
 <label class="f">題數<select id="sM"><option value="8">8 題</option><option value="12" selected>12 題</option><option value="16">16 題</option><option value="24">24 題</option></select></label>
 <label class="f">作答時間<select id="sT"><option value="20">20 秒</option><option value="30" selected>30 秒</option><option value="45">45 秒</option><option value="60">60 秒</option><option value="0">不計時</option></select></label></div>
-<div class="row"><label class="f">道具商店<select id="sS"><option value="1">開啟（答題賺金幣，買道具）</option><option value="0">關閉</option></select></label>
+<div class="row"><label class="f">誰來作答<select id="sO"><option value="0">全隊一起作答</option><option value="1">每隊隨機抽一人</option></select></label>
+<label class="f">道具商店<select id="sS"><option value="1">開啟（答題賺金幣，買道具）</option><option value="0">關閉</option></select></label>
 <label class="f">進行方式<select id="sW">${REAL?'<option value="net">學生用手機登入作答</option>':''}<option value="demo">示範（模擬學生）</option><option value="solo">只用投影，不用手機</option></select></label></div>
-${NETERR?`<p style="color:#a8321f;margin-top:10px">${esc(NETERR)}</p>`:''}${BMSG?`<p style="margin-top:10px">${esc(BMSG)}，先使用${store.get(BKK)?'自己輸入或':''}內建的題庫。</p>`:''}}
+${NETERR?`<p style="color:#a8321f;margin-top:10px">${esc(NETERR)}</p>`:''}${BMSG?`<p style="margin-top:10px">${esc(BMSG)}，先使用${store.get(BKK)?'自己輸入或':''}內建的題庫。</p>`:''}
 <div class="acts"><button class="go" id="st">開始</button><button class="ghost" data-bk="open">自己輸入題目</button>${re?'<button class="ghost" id="resume">繼續上次的遊戲</button>':''}</div>`);names()}
 function names(){const old=[...document.querySelectorAll('#names input')].map(e=>e.value),def=Object.values(SKINS).flatMap(k=>k.names);
   $('names').innerHTML=Array.from({length:nT},(_,i)=>`<label>${tokSVG(i)}<input id="nm${i}" maxlength="10" aria-label="第 ${i+1} 隊名稱" value="${esc(old[i]&&!def.includes(old[i])?old[i]:SK().names[i])}"></label>`).join('')}
 async function start(){const mode=$('sW').value,b=LESSONS.find(l=>l.name===$('sB').value);$('st').disabled=true;store.set(LBK,b.name);
-  S={phase:'play',teams:Array.from({length:nT},(_,i)=>({name:$('nm'+i).value.trim()||SK().names[i],rung:0,score:0,coin:50,life:{half:1,poll:1,time:1,double:0,retry:0}})),turn:0,n:0,max:+$('sM').value,timer:+$('sT').value,shop:$('sS').value==='1',used:[],cells:[],mode,skin:SKIN,bank:b.name,stats:{},miss:{}};
-  BANK=b.qs;DB=mode==='net'?REAL:mode==='demo'?fakeDB():null;
-  if(DB)try{S.room=await makeRoom()}catch(e){S.room=null;S.mode='solo';toast('建立房間失敗，請檢查 Firebase 規則。先用投影模式')}
+  S={phase:'play',teams:Array.from({length:nT},(_,i)=>({name:$('nm'+i).value.trim()||SK().names[i],rung:0,score:0,coin:50,life:{half:1,poll:1,time:1,double:0,retry:0}})),turn:0,n:0,max:+$('sM').value,timer:+$('sT').value,shop:$('sS').value==='1',used:[],cells:[],drawn:{},one:$('sO').value==='1'&&mode!=='solo',mode,skin:SKIN,bank:b.name,stats:{},miss:{}};
+  setOne(S.one);BANK=b.qs;DB=mode==='net'?REAL:mode==='demo'?fakeDB():null;
+  if(DB)try{S.room=await makeRoom()}catch(e){S.room=null;S.mode='solo';S.one=false;setOne(false);toast('建立房間失敗，請檢查 Firebase 規則。先用投影模式')}
   shut();if(net())attach();save();render();if(S.mode==='demo')demoBots();if(S.mode==='net')joinUI()}
-function resume(){S=JSON.parse(store.get(GK));skin(S.skin);BANK=LESSONS.find(l=>l.name===S.bank).qs;DB=S.mode==='net'?REAL:null;Q=null;shut();if(net())attach();render()}
+function resume(){S=JSON.parse(store.get(GK));skin(S.skin);S.drawn=S.drawn||{};setOne(S.one);BANK=LESSONS.find(l=>l.name===S.bank).qs;DB=S.mode==='net'?REAL:null;Q=null;shut();if(net())attach();render()}
 function over(){const r=S.teams.map((t,i)=>({...t,i})).sort((a,b)=>b.score-a.score),w=r.filter(t=>t.score===r[0].score);confetti(60);
   modal(`<h2>${w.map(t=>esc(t.name)).join('、')}獲勝！</h2><div class="pod">${[r[1],r[0],r[2]].map((t,x)=>{if(!t)return'';const n=1+r.filter(y=>y.score>t.score).length;return `<div class="p${x===1?1:x===0?2:3}">${tokSVG(t.i)}<span>${esc(t.name)}</span><i>${n}<small>${fmt(t.score)}</small></i></div>`}).join('')}</div><ol class="rank">${r.slice(3).map(t=>`<li><b>${1+r.filter(x=>x.score>t.score).length}</b>${tokSVG(t.i)}<span>${esc(t.name)}</span><b>${fmt(t.score)}</b></li>`).join('')}</ol><div class="acts"><button class="go" data-do="again">再玩一次</button><button class="ghost" data-do="stat">看學生狀況</button><button class="ghost" data-do="x">看舞台</button></div>`)}
 function rowsS(){const m={...S.stats};Object.entries(P).forEach(([k,p])=>{if(!m[k])m[k]={n:0,r:0,blank:0,seat:p.seat,name:p.name,team:+p.team}});return Object.entries(m).map(([k,s])=>({k,...s,st:P[k]?memState(k,P[k])[1]||'在線':'離線'})).sort((a,b)=>a.team-b.team||a.seat-b.seat)}
@@ -858,12 +869,12 @@ $('ckh').onpointerdown=e=>{if(e.target.closest('button'))return;const c=$('clk')
   $('ckh').onpointermove=m=>{c.style.left=Math.max(4,Math.min(innerWidth-r.width-4,m.clientX-x))+'px';c.style.top=Math.max(4,Math.min(innerHeight-r.height-4,m.clientY-y))+'px';c.style.bottom='auto'};$('ckh').onpointerup=$('ckh').onpointercancel=()=>{$('ckh').onpointermove=null}};
 let arm;const twice=(b,f)=>{if(arm===b){arm=null;f();return}arm=b;const o=b.textContent;b.textContent='再按一次確認';setTimeout(()=>{if(arm===b)arm=null;b.textContent=o},3000)};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
-  if(d.bk){if(d.bk==='open')bkOpen();if(d.bk==='close')$('bk').hidden=true;if(d.bk==='save')bkSave();if(d.bk==='file')$('bi').click();if(d.bk==='copy')navigator.clipboard.writeText($('bx').value).then(()=>toast('已複製'),()=>{$('bx').select();toast('請按 Ctrl+C 或 Command+C')});return}if(d.cat)return ask(d.cat,+d.v);if(d.life)return life(d.life);if(d.st){shopT=+d.st;return shopUI()}if(d.buy)return buy(shopT,d.buy);if(b.id==='shopb'){shopT=S.turn;return shopUI()}
+  if(d.re)return redraw(+d.re);if(d.bk){if(d.bk==='open')bkOpen();if(d.bk==='close')$('bk').hidden=true;if(d.bk==='save')bkSave();if(d.bk==='file')$('bi').click();if(d.bk==='copy')navigator.clipboard.writeText($('bx').value).then(()=>toast('已複製'),()=>{$('bx').select();toast('請按 Ctrl+C 或 Command+C')});return}if(d.cat)return ask(d.cat,+d.v);if(d.life)return life(d.life);if(d.st){shopT=+d.st;return shopUI()}if(d.buy)return buy(shopT,d.buy);if(b.id==='shopb'){shopT=S.turn;return shopUI()}
   if(d.win){const i=+d.win,on=!Q.win.includes(i);Q.win=on?[...Q.win,i]:Q.win.filter(x=>x!==i);b.classList.toggle('up',on);b.setAttribute('aria-pressed',on);$('rt').hidden=!canRetry();return}
   if(d.adj){const t=S.teams[+d.adj];undo=[];setS(t,TH[Math.max(0,Math.min(10,+d.d<0&&t.score>TH[t.rung]?t.rung:t.rung+ +d.d))]);save();side();pawns();publish();return}
   if(d.skin){store.set(SKK,d.skin);skin(d.skin);document.querySelectorAll('[data-skin]').forEach(x=>x.tagName==='BUTTON'&&x.classList.toggle('on',x===b));return names()}
   if(d.n){nT=+d.n;document.querySelectorAll('[data-n]').forEach(x=>x.classList.toggle('on',x===b));return names()}
-  const A={reveal,next,undo:undoBuy,again2(){if(!Q||!Q.open)return;Q.left=S.timer;tickStart();clock();toast('重新倒數 '+S.timer+' 秒')},win:()=>judge(true),lose:()=>judge(false),x:shut,again:setup,stat,copy(){const t='隊伍\t座號\t姓名\t答對\t作答題數\t沒作答\n'+rowsS().map(s=>[S.teams[s.team]?.name,s.seat,s.name,s.r,s.n,s.blank].map(v=>String(v??'').replace(/^[=+\-@]/,"'$&")).join('\t')).join('\n');navigator.clipboard.writeText(t).then(()=>toast('已複製'),()=>toast('瀏覽器不允許複製'))}};
+  const A={reveal,next,showq(){if(Q&&Q.open){Q.show=true;$('qb').innerHTML=qbody();b.remove()}},undo:undoBuy,again2(){if(!Q||!Q.open)return;Q.left=S.timer;tickStart();clock();toast('重新倒數 '+S.timer+' 秒')},win:()=>judge(true),lose:()=>judge(false),x:shut,again:setup,stat,copy(){const t='隊伍\t座號\t姓名\t答對\t作答題數\t沒作答\n'+rowsS().map(s=>[S.teams[s.team]?.name,s.seat,s.name,s.r,s.n,s.blank].map(v=>String(v??'').replace(/^[=+\-@]/,"'$&")).join('\t')).join('\n');navigator.clipboard.writeText(t).then(()=>toast('已複製'),()=>toast('瀏覽器不允許複製'))}};
   if(d.do)return A[d.do]();
   if(b.id==='ckopen'){$('clk').hidden=!$('clk').hidden;return}if(b.id==='ckx'){$('clk').hidden=true;ckStop();ckDraw();return}if(b.id==='ckr')return ckGo(true);if(b.id==='ckp'){if(ck.run){ckStop();ckDraw()}else ckGo(false);return}
   if(d.ck){ck.len=+d.ck;store.set('million-show-clock',d.ck);return ckGo(true)}

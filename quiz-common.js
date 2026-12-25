@@ -154,3 +154,7 @@ b,strong,th,h1,h2,h3{font-weight:400}
 :root:not([data-skin=pets]) #scene::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(#0000,var(--bg))}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#air{display:none}}
 </style>`);
+
+/* 每隊抽一人作答時，「看全班怎麼選」換成「求救隊友」 */
+const POLL0={n:TOOL.poll.n,d:TOOL.poll.d,i:TOOL.poll.i},POLL1={n:'求救隊友',d:'輪到你們時，讓全隊的平板都看到題目，一起討論',i:ic('#6c9cc0','<circle cx="17" cy="18" r="5.500" fill="#fff"/><path d="M6.500 37q0-11 10.500-11t10.500 11z" fill="#fff"/><circle cx="32" cy="20" r="4.500" fill="#fff3cf"/><path d="M30 37h12q0-9.500-9-9.500-2.500 0-4 1.200 1.500 3 1 8.300z" fill="#fff3cf"/>')};
+const setOne=on=>Object.assign(TOOL.poll,on?POLL1:POLL0);
