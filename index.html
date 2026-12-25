@@ -313,7 +313,8 @@ const DEFAULT_BANK = `# 類型|題目|正確答案|錯誤選項1|錯誤選項2|�
 
 const TY={v:{n:'單字',e:'Vocab',s:1,c:'#2f855a'},g:{n:'文法',e:'Grammar',s:2,c:'#c53030'},t:{n:'時間',e:'Time',s:1,c:'#2b6cb0'},p:{n:'發音',e:'Sounds',s:1,c:'#6b46c1'},c:{n:'挑戰',e:'Challenge',s:3,c:'#dd6b20'},gift:{n:'禮物',e:'Gift',c:'#b7791f'},start:{n:'起點',e:'經過 +1 星'},sleigh:{n:'雪橇',e:'前進 3 格'},fire:{n:'暖爐',e:'休息 +1 星'},snow:{n:'雪地',e:'暫停一回'}};
 const BOARD='start v g t gift v sleigh g p v c t fire g gift v t c snow g p gift t g'.split(' ');
-const NAMEMAP={'單字':'v','文法':'g','時間':'t','發音':'p','挑戰':'c'};
+const NAMEMAP={'單字':'v','文法':'g','時間':'t','句型':'t','會話':'t','閱讀':'t','發音':'p','拼字':'p','挑戰':'c'};
+const CAT_EN={'時間':'Time','句型':'Patterns','會話':'Dialogue','閱讀':'Reading','發音':'Sounds','拼字':'Spelling'};
 const TOK=['deer','snow','peng','ginger','elf','bear'];
 const TNAMES=['馴鹿隊','雪人隊','企鵝隊','薑餅人隊','小精靈隊','北極熊隊'];
 const TCOL=['#c53030','#2b6cb0','#2f855a','#b7791f','#6b46c1','#dd6b20'];
@@ -349,7 +350,7 @@ function parseBank(txt){
     const rest=f.slice(1).filter(x=>{if(/^說明[:：]/.test(x)){note=x.replace(/^說明[:：]\s*/,'');return false}return x!==''});
     if(ty==='c'){if(!rest[0]){errs.push('第 '+(i+1)+' 行：挑戰題要寫任務內容');return}qs.push({ty,q:rest[0],note});return}
     if(rest.length<3){errs.push('第 '+(i+1)+' 行：至少要有題目、正確答案和一個錯誤選項');return}
-    qs.push({ty,q:rest[0],a:rest[1],w:rest.slice(2,5),note});
+    qs.push({ty,cat:f[0],q:rest[0],a:rest[1],w:rest.slice(2,5),note});
   });
   return {qs,errs};
 }
@@ -374,6 +375,10 @@ function allBanks(){const c=store.get(BK);return c&&parseBank(c).qs.length?[...L
 function useBank(name){
   const all=allBanks(),b=all.find(x=>x.name===name)||all[0];
   BANK=parseBank(b.text).qs;S.bankName=b.name;
+  /* 棋盤格子的名稱跟著題庫走：例如沒有「時間」題但有「閱讀」題時，格子改寫「閱讀」 */
+  [['t','時間'],['p','發音']].forEach(([k,d])=>{const c=BANK.filter(q=>q.ty===k).map(q=>q.cat),n=!c.length||c.includes(d)?d:c[0];TY[k].n=n;TY[k].e=CAT_EN[n];
+    BOARD.forEach((ty,i)=>{const s=ty===k&&$('sq'+i);if(s){s.querySelector('b').textContent=n;s.querySelector('i').textContent=CAT_EN[n]}});
+    const r=$('rules').children[k==='t'?1:2];if(r)r.children[1].firstChild.textContent=n+' '});
   const sub=$('sub');if(sub)sub.textContent=b.name;
   return b;
 }
@@ -629,9 +634,9 @@ function askQ(ty){
   const opts=q.a?shuffle([q.a,...q.w]):null,all=!!(online()&&opts);
   Q={q,stars:TY[q.ty].s*(tm.dbl?2:1),answerer:S.turn,first:true,awaitSteal:false,done:false,opts,mode:all?'all':'one',live:{}};
   const T=TY[q.ty];
-  CURQ={id:String(Date.now()),kind:opts?'mcq':'task',tag:T.n+' '+T.e,color:T.c,text:q.q,opts,answerer:S.turn,stars:Q.stars,open:true,correct:null,res:null,result:null};
+  CURQ={id:String(Date.now()),kind:opts?'mcq':'task',tag:(q.cat&&CAT_EN[q.cat]?q.cat+' '+CAT_EN[q.cat]:T.n+' '+T.e),color:T.c,text:q.q,opts,answerer:S.turn,stars:Q.stars,open:true,correct:null,res:null,result:null};
   save();
-  openModal('<div class="qhead" style="--c:'+T.c+'"><span class="tag">'+T.n+' '+T.e+'</span><span class="worth" id="worth"></span><span class="timer" id="timer"></span></div>'+
+  openModal('<div class="qhead" style="--c:'+T.c+'"><span class="tag">'+(q.cat&&CAT_EN[q.cat]?q.cat+' '+CAT_EN[q.cat]:T.n+' '+T.e)+'</span><span class="worth" id="worth"></span><span class="timer" id="timer"></span></div>'+
     '<p class="who" id="who"></p><h2 class="qtext">'+esc(q.q)+'</h2>'+
     (opts?'<div class="opts">'+opts.map((o,i)=>'<button class="opt'+(all?' view':'')+'" data-o="'+i+'">'+esc(o)+'</button>').join('')+'</div>'
          :'<div class="judge"><button class="ok" data-j="1">挑戰成功</button><button class="no" data-j="0">挑戰失敗</button></div>')+

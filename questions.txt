@@ -1,7 +1,9 @@
 # 聖誕大富翁題庫
 # 每一課用一行「=== 課名」開頭，下面接這一課的題目，開始遊戲時可以選要用哪一課。
 # 一行一題，欄位用 | 分隔：類型|題目|正確答案|錯誤選項1|錯誤選項2|錯誤選項3
-# 類型寫：單字、文法、時間、發音、挑戰（類型名稱只是分類，任何題目都可以放）
+# 類型寫：單字、文法、時間、發音、挑戰
+# 「時間」那一格也可以改叫 句型、會話 或 閱讀；「發音」那一格也可以改叫 拼字
+#   （一課裡第一次用到哪個名稱，棋盤上就顯示哪個名稱）
 # 挑戰題只寫兩欄：挑戰|任務內容（老師按成功或失敗）
 # 最後可以加一欄「說明:……」，答完會顯示。# 開頭的行會被略過。
 #
@@ -127,3 +129,381 @@
 挑戰|30 秒內把 Wednesday、Thursday、Saturday 寫在白板上，拼字全對才算成功。
 挑戰|全隊一起說：Rise and shine! Today is ___. It's ___ o'clock. It's time for school.（填入今天的星期和現在時間）
 挑戰|看看窗外或教室裡的一個人，用 Is he / she ___ing? 問一題，再自己用 Yes / No 簡答回答。
+
+=== L6 Are There Any Shelves Outside the Door?
+單字|library 的意思是？|圖書館|體育館|教室|花園|分數:10
+單字|gate 的意思是？|大門|窗戶|桌子|地板|分數:10
+單字|「廁所」的英文是？|restroom|bedroom|classroom|living room|分數:10
+單字|garden 的意思是？|花園|操場|籃球場|廚房|分數:10
+單字|hungry 的意思是？|飢餓的|生氣的|開心的|疲倦的|分數:10
+單字|「三明治」的英文是？|sandwich|noodles|orange|banana|分數:10
+單字|gym 的意思是？|體育館|大門|書店|圖書館|分數:10
+單字|「遊樂場」的英文是？|playground|basketball|restroom|building|分數:100
+單字|swing 是哪一種遊樂設施？|秋千|滑梯|蹺蹺板|籃子|分數:100
+單字|slide 是哪一種遊樂設施？|滑梯|秋千|蹺蹺板|架子|分數:100
+單字|classmate 的意思是？|同班同學|老師|鄰居|家人|分數:100
+單字|friendly 的意思是？|友善的|害怕的|忙碌的|安靜的|分數:100
+單字|large 和哪個字意思最接近？|big|small|short|old|分數:100
+單字|「操場；運動場」的英文是？|sports field|school gate|living room|bus stop|分數:100
+單字|foot 的複數形是？|feet|foots|feets|footes|分數:1000
+單字|shelf 的複數形是？|shelves|shelfs|shelfes|shelvs|說明:字尾是 f，去 f 加 ves。|分數:1000
+單字|「穿；戴」的英文是？|wear|worry|work|find|分數:1000
+單字|「擔心」的英文是？|worry|wear|work|think|分數:1000
+單字|a lot of 和哪個意思一樣？|lots of|one of|a few|any of|分數:1000
+單字|rest + room = restroom。那 play + ground = ?|playground|groundplay|playroom|play field|說明:兩個字組成的字叫複合名詞。|分數:1000
+單字|Two kids can play on it. One goes up, and the other goes down. What is it?|a seesaw|a slide|a basket|a shelf|分數:1000
+單字|You can borrow books here. Please be quiet. Where are you?|in the library|in the gym|on the slide|on the sports field|分數:10000
+單字|find one's feet 的意思是？|適應新環境|找到自己的鞋子|站起來走路|受傷了|分數:10000
+單字|work out 的意思是？|鍛鍊身體|放學回家|出去工作|找到答案|分數:10000
+單字|show someone around 的意思是？|帶某人參觀|給某人看表演|和某人散步比賽|對某人生氣|分數:10000
+單字|It's late, but Jimmy is ___ watching TV.（仍然）|still|however|outside|after|分數:10000
+單字|Don't ___ about me. I'm fine.|worry|wear|find|put|分數:10000
+單字|Where is the restroom? I can't ___ it.|find|wear|rest|worry|分數:10000
+單字|It's time for dinner. ___, I'm not hungry.|However|Outside|Still|After school|說明:however 表示語氣轉折，常放在第二句開頭，後面加逗號。|分數:100000
+單字|Kate is new here. She is still finding her ___.|feet|foot|shoes|friends|說明:find one's feet 是「適應新環境」。|分數:100000
+單字|I'm looking ___ my watch, but I can't find it.|for|at|after|up|說明:look for 強調「正在找」；find 強調「找到」。|分數:100000
+單字|Mr. Lin is showing the new student ___ the school.|around|about|along with|out of|分數:100000
+單字|What is the ___ of this sign? I don't understand it.|meaning|building|thing|thinking|分數:100000
+單字|Everyone in my class is friendly ___ the new student.|to|at|from|on|說明:be friendly to 對⋯⋯友善。|分數:100000
+單字|Put the books on the ___, and put the eggs in the ___.|shelf / basket|basket / shelf|gate / swing|slide / garden|分數:100000
+文法|There ___ a cat under the desk.|is|are|am|be|分數:10
+文法|There ___ two swings in the playground.|are|is|am|be|分數:10
+文法|There ___ some books on the shelf.|are|is|has|have|分數:10
+文法|There ___ a gym in my school.|is|are|have|has|分數:10
+文法|A: Is there a library in your school?  B: Yes, ___.|there is|it is|there are|they are|分數:10
+文法|There are three ___ in the garden.|dogs|dog|a dog|doges|分數:10
+文法|There's 是哪兩個字的縮寫？|There is|There are|There has|They is|分數:10
+文法|There ___ a restroom here.（否定）|isn't|aren't|doesn't|don't|分數:100
+文法|There ___ any students on the sports field.|aren't|isn't|don't|are|分數:100
+文法|___ there a garden behind the house?|Is|Are|Does|Do|分數:100
+文法|___ there any chairs in the classroom?|Are|Is|Do|Does|分數:100
+文法|A: Are there any birds in the tree?  B: No, ___.|there aren't|they aren't|there isn't|there are|分數:100
+文法|A: Is there a slide in the park?  B: No, ___.|there isn't|it isn't|there aren't|there is|分數:100
+文法|There are some ___ in the box.|eggs|egg|an egg|a egg|分數:100
+文法|There aren't ___ eggs in the basket.|any|some|a|an|說明:否定句和疑問句常用 any，肯定句常用 some。|分數:1000
+文法|There are ___ photos on the wall.|some|any|a|an|分數:1000
+文法|哪一句是正確的？|There is a tree near the gate.|There has a tree near the gate.|There are a tree near the gate.|There have a tree near the gate.|說明:表示「某地有⋯⋯」用 there is / are，不用 have / has。|分數:1000
+文法|把 There is a dog. 改成問句：|Is there a dog?|Does there a dog?|Is a dog there is?|Are there a dog?|分數:1000
+文法|把 There are some cats. 改成否定句：|There aren't any cats.|There aren't some cats.|There isn't any cats.|There don't any cats.|說明:否定句的 some 要改成 any。|分數:1000
+文法|Are there ___ shelves outside the door?|any|a|an|one|分數:1000
+文法|A: ___ there a teacher in the gym?  B: Yes, there is.|Is|Are|Does|Has|分數:1000
+文法|A: Are there any students on the bus?  B: Yes. ___|There are twenty.|They are there any.|There is twenty.|It is twenty.|分數:10000
+文法|There ___ a lot of people in the library now.|are|is|has|have|說明:people 是複數，所以用 are。|分數:10000
+文法|How ___ students are there in your class?|many|much|old|any|分數:10000
+文法|There ___ any milk in the glass.|isn't|aren't|don't|is|說明:milk 不可數，搭配單數動詞。|分數:10000
+文法|哪一句是錯的？|There have two gyms in my school.|There are two gyms in my school.|My school has two gyms.|There aren't two gyms in my school.|說明:there 後面不能接 have。|分數:10000
+文法|There is ___ umbrella and there are ___ hats on the chair.|an / two|a / two|an / a|any / some|分數:10000
+文法|A: Is there a cafeteria in your school?  B: No, there isn't ___.|one|it|any one is|some|說明:one 代替前面提過的 a cafeteria。|分數:10000
+文法|There ___ a pen and two erasers in my pencil box.|is|are|has|have|說明:be 動詞看最靠近它的名詞，a pen 是單數。|分數:100000
+文法|There ___ two erasers and a pen in my pencil box.|are|is|has|have|說明:be 動詞看最靠近它的名詞，two erasers 是複數。|分數:100000
+文法|There are two boys ___ on the seesaw now.|playing|play|plays|are playing|說明:句子已經有動詞 are，後面用 playing 說明男孩正在做的事。|分數:100000
+文法|There are some children in the park. ___ are playing on the slide.|They|There|It|These is|分數:100000
+文法|哪一句是正確的？|There aren't any parks near my home.|There aren't some park near my home.|There isn't any parks near my home.|There not are parks near my home.|分數:100000
+文法|A: What ___ there in the basket?  B: Bananas and oranges.|is|does|do|has|說明:問「有什麼東西」用 What is there...?|分數:100000
+文法|My school ___ a big gym, and there ___ two basketball courts, too.|has / are|has / is|is / are|there is / has|說明:主詞是 my school 用 has；表示「某處有」用 there are。|分數:100000
+閱讀|課文中，Min-Ho 來自哪個國家？|South Korea|the UK|Japan|Taiwan|分數:10
+閱讀|課文中，Brian 來自哪個國家？|the UK|South Korea|the USA|France|分數:10
+閱讀|課文中，誰帶兩位新同學參觀學校？|Ann|Min-Ho|Brian's mom|David|分數:10
+閱讀|There is a cat on the chair. There are two dogs under the table.  Where is the cat?|on the chair|under the table|on the table|under the chair|分數:10
+閱讀|There are three swings and one slide in the park.  How many swings are there?|three|one|two|four|分數:10
+閱讀|課文中，那棟很大的藍色建築物是什麼？|the school gym|the library|the cafeteria|the restroom|分數:100
+閱讀|課文中，Ann 學校的學生在哪裡吃午餐？|in the classroom|in the cafeteria|in the gym|at home|分數:100
+閱讀|課文中，Brian 的午餐在哪裡？|in the warming cabinet|in his bag|on the shelf|in the gym|分數:100
+閱讀|課文中，教室門外有架子可以放鞋子嗎？|No, there aren't.|Yes, there are.|No, there isn't a door.|Yes, it is.|分數:100
+閱讀|It's noon. Sam is hungry. He has a sandwich and an apple in his bag.  What is in Sam's bag?|a sandwich and an apple|a sandwich and a banana|two apples|a book and an apple|分數:100
+閱讀|課文中，Brian 覺得他的午餐有什麼問題？|It is warm.|It is cold.|It is too small.|It is on the floor.|說明:英國人習慣帶三明治等冷的午餐。|分數:1000
+閱讀|課文中，為什麼 Min-Ho 說 I'm still finding my feet.？|He is new at this school.|He can't find his shoes.|His feet are cold.|He can't walk.|分數:1000
+閱讀|Brian 的電子郵件是寫給誰的？|his mom|his teacher|Min-Ho|Ann|分數:1000
+閱讀|Our school is small. There isn't a gym, but there is a big sports field. We play basketball there.  Where do they play basketball?|on the sports field|in the gym|in the library|in the classroom|分數:1000
+閱讀|Notice: Don't eat or drink in the library. There are tables outside.  Where can you eat?|outside the library|in the library|on the shelf|You can't eat anywhere.|分數:1000
+閱讀|Brian 為什麼覺得 Min-Ho 對他不友善？|因為相片裡的 V 手勢|因為 Min-Ho 吃了他的午餐|因為 Min-Ho 不跟他說話|因為 Min-Ho 弄丟他的鞋子|分數:10000
+閱讀|在英國，手背朝外比 V 手勢代表什麼？|非常不喜歡某人|勝利|你好|謝謝|說明:手心朝外才是勝利或和平的意思。|分數:10000
+閱讀|孟加拉有「水上學校」，最主要的原因是什麼？|There are floods.|Students like boats.|There aren't any teachers.|Boats are cheap.|說明:flood 是洪水，船會去接送學生，學生在船上上課。|分數:10000
+閱讀|Amy is new in Class 703. She can't find the restroom, and she often goes to the wrong classroom.  What can we say about Amy?|She is still finding her feet.|She is a teacher.|She is friendly to everyone.|She is working out.|分數:10000
+閱讀|There are five people in my family, but there are only four chairs in our kitchen.  What do they need?|one more chair|one more table|five more chairs|two more people|分數:10000
+閱讀|Tom: Is there a library near the tall building?  Amy: No, but there is one inside it.  Where is the library?|in the tall building|near the tall building|behind the tall building|There isn't a library.|分數:100000
+閱讀|Sue: Where are my sandwiches? There is only an orange in the basket.  Ben: Look in the lunchbox next to it.  Where are the sandwiches?|in the lunchbox|in the basket|under the basket|next to the orange|分數:100000
+閱讀|In my country, students put their shoes on the shelves outside the classroom. In Taiwan, we wear shoes inside.  Who may be the writer?|a student from South Korea in Taiwan|a teacher from Taiwan in the UK|a student from Taiwan in South Korea|a shoe shop owner|分數:100000
+閱讀|Brian writes, "Everyone at school is really nice to me. However, there is one student."  What will he write about next?|a problem with that student|his favorite food|his nice teachers|the school building|說明:however 表示後面的內容和前面相反。|分數:100000
+閱讀|The garden has ten trees. Six are apple trees. There aren't any orange trees. The others are banana trees.  How many banana trees are there?|four|six|ten|none|分數:100000
+發音|哪個字的開頭唸 /m/？|milk|not|look|right|分數:10
+發音|哪個字的開頭唸 /l/？|library|rice|name|map|分數:10
+發音|哪個字的開頭唸 /r/？|robot|moon|long|nose|分數:10
+發音|哪個字的結尾唸 /n/？|fun|gym|girl|chair|分數:100
+發音|哪個字的結尾唸 /m/？|gym|gun|sun|small|分數:100
+發音|哪個字的結尾唸 /l/？|girl|gun|Tom|your|分數:100
+發音|把 right 開頭的 /r/ 換成 /l/，會變成哪個字？|light|night|write|white|分數:1000
+發音|把 team 結尾的 /m/ 換成 /n/，會變成哪個字？|teen|ten|tea|tin|分數:1000
+發音|把 not 開頭的 /n/ 換成 /l/，會變成哪個字？|lot|low|dot|let|分數:1000
+發音|哪個字的開頭和結尾都唸 /n/？|noon|moon|name|room|分數:10000
+發音|哪一組字的開頭不一樣？|light / right|milk / meet|not / news|look / library|分數:10000
+發音|哪個字的結尾和其他三個不一樣？|balloon|gym|Tom|team|分數:10000
+發音|哪個字的開頭是 /m/、結尾是 /n/？|moon|noon|name|gym|分數:100000
+發音|哪一組字的結尾是一樣的音？|small / girl|gym / gun|fun / Tom|chair / small|分數:100000
+發音|Tom is in the gym. 這句話有幾個字的結尾是 /m/？|2 個|1 個|3 個|4 個|說明:Tom 和 gym。in 的結尾是 /n/。|分數:100000
+挑戰|用英文說出 3 個學校裡的場所。例：library|分數:10
+挑戰|用動作比出 swing、slide、seesaw，讓隊友猜對 2 個。|分數:10
+挑戰|看看教室，用 There is... 說出 2 個句子。|分數:100
+挑戰|看看教室，用 There are... 說出 2 個句子。|分數:100
+挑戰|看看教室，用 There isn't... 和 There aren't any... 各說一句正確的句子。|分數:1000
+挑戰|兩人對話：一人用 Is there...? 或 Are there...? 問教室裡的東西，另一人簡答。完成 3 組。|分數:1000
+挑戰|全隊閉上眼睛，老師問 3 題 Is there / Are there...?（問教室裡的東西），答對 2 題就成功。|分數:10000
+挑戰|不看課本，拼出這 3 個字：library、sandwich、classmate。|分數:10000
+挑戰|扮演 Ann，用英文帶新同學參觀學校，至少說 4 句，要用到 This is...、There is... 和 There are...。|分數:100000
+挑戰|30 秒內全隊接力，用 There is / are 說出 6 個不同的句子，不能重複東西。|分數:100000
+
+=== Review 3（L5～L6 複習）
+單字|magic show 的意思是？|魔術表演|籃球比賽|生日派對|音樂課|分數:10
+單字|together 的意思是？|一起|今天|明天|安靜|分數:10
+單字|story 的意思是？|故事|商店|學校|星星|分數:10
+單字|What's up? 的意思是？|怎麼了？|在上面嗎？|幾點了？|你是誰？|分數:100
+單字|「快一點！」的英文是？|Hurry up!|Wake up!|Look up!|Stand up!|分數:100
+單字|「告訴」的英文是？|tell|talk|look|ask|分數:100
+單字|6 p.m. 時，見面可以說？|Good evening.|Good morning.|Good night.|Good noon.|說明:Good night. 是睡前或道別時說的。|分數:1000
+單字|3 p.m. 時，見面可以說？|Good afternoon.|Good morning.|Good evening.|Good night.|分數:1000
+單字|We are late for school. ___ up!|Hurry|Wake|Look|Chat|分數:1000
+單字|time zone 的意思是？|時區|時鐘|上課時間|地圖|分數:10000
+單字|Let's go to the magic show ___.（一起）|together|tonight|every|however|分數:10000
+單字|Can you ___ me a story?|tell|say|speak|talk|說明:tell someone a story 說故事給某人聽。|分數:10000
+單字|My brother is chatting ___ his friend online.|with|for|at|on|分數:100000
+單字|It's 11 p.m. Go to ___ now.|bed|the bed room|school|the noon|分數:100000
+單字|There is a magic show ___ the gym ___ Friday.|in / on|on / in|at / at|in / at|分數:100000
+文法|David ___ sleeping now.|is|are|am|do|分數:10
+文法|They ___ playing basketball.|are|is|am|does|分數:10
+文法|There ___ an egg in the basket.|is|are|am|have|分數:10
+文法|There ___ three boxes on the desk.|are|is|am|has|分數:10
+文法|I ___ doing my homework.|am|is|are|do|分數:10
+文法|Listen! The girls are ___.|singing|sing|sings|song|分數:100
+文法|A: ___ are you doing?  B: I'm playing basketball.|What|Where|Who|What time|分數:100
+文法|A: ___ is the show?  B: It's in the gym.|Where|What|Who|What day|分數:100
+文法|Is there ___ egg in the basket?|an|a|any|some|分數:100
+文法|Are there ___ eggs in this basket?|any|a|an|one|分數:100
+文法|He and his brother ___ to school now.|are running|is running|are runing|run|說明:he and his brother 是兩個人，用 are；run 要重複字尾 n。|分數:1000
+文法|A: ___ is the party?  B: It's on Saturday.|What day|What time|Where|Who|分數:1000
+文法|A: ___ is the party?  B: It's at 6:30 p.m.|What time|What day|Where|What|分數:1000
+文法|Tom and I ___ lunch now.|are having|am having|is having|are haveing|說明:have 去 e 加 ing；Tom and I 等於 we。|分數:1000
+文法|There aren't ___ shelves here.|any|some|a|an|分數:1000
+文法|A: ___ is talking to your teacher?  B: My mom is.|Who|What|Where|When|說明:問「誰」用 who，答句的主詞是人。|分數:10000
+文法|A: Is David chatting with his friend?  B: Yes, ___.|he is|he does|he chats|is he|分數:10000
+文法|A: What are the students doing?  B: ___|They're talking on the phone.|Yes, they are.|They talk phone.|They're in the gym.|分數:10000
+文法|Go to bed now! It's 11 p.m. and you ___.|are still chatting|still are chat|is still chatting|are still chat|分數:10000
+文法|There are some students in the gym. They ___ basketball.|are playing|is playing|are play|playing|分數:10000
+文法|A: ___ are there in the box?  B: There are two cats.|How many cats|What cats is|How many cat|Where cats|分數:100000
+文法|There ___ a boy and two girls in the room. They ___ TV.|is / are watching|are / are watching|is / is watching|are / watching|說明:there 後面最靠近的是 a boy，用 is；They 用 are。|分數:100000
+文法|哪一個問答是正確的？|A: Is there a pen?  B: Yes, there is.|A: Is there a pen?  B: Yes, it is.|A: Are there any pens?  B: Yes, there is.|A: Are there any pens?  B: No, they aren't.|分數:100000
+文法|哪一句沒有錯誤？|He is taking photos in the park.|He taking photos in the park.|He is takeing photos in the park.|He is take photos in the park.|分數:100000
+文法|What ___ your mom and dad ___ now?|are / doing|is / doing|do / doing|are / do|分數:100000
+時間|A: What time is it?  B: ___|It's 8 a.m.|It's Tuesday.|It's sunny.|It's a clock.|分數:10
+時間|A: What day is today?  B: ___|It's Tuesday.|It's 7:30.|It's morning.|It's in the gym.|分數:10
+時間|7:30 用英文怎麼說？|seven thirty|seven thirteen|thirty seven|seven three|分數:10
+時間|The show is ___ Tuesday.|on|at|in|for|分數:100
+時間|The show is ___ 7:30 p.m.|at|on|in|for|分數:100
+時間|12:10 用英文怎麼說？|twelve ten|ten twelve|twelve one|twenty ten|分數:100
+時間|14:00 是？|2 p.m.|4 p.m.|2 a.m.|12 p.m.|分數:1000
+時間|23:00 是？|11 p.m.|1 p.m.|11 a.m.|3 p.m.|分數:1000
+時間|世界地圖上，越往東邊，時間會？|越早（快）|越晚（慢）|都一樣|停止|說明:往東每 15 度經度加一小時。|分數:1000
+時間|San Francisco 是 10 a.m.，London 比它快 8 小時。London 是幾點？|6 p.m.|2 a.m.|8 p.m.|6 a.m.|分數:10000
+時間|Taipei 是 7 p.m.，Abu Dhabi 比它慢 4 小時。Abu Dhabi 是幾點？|3 p.m.|11 p.m.|3 a.m.|4 p.m.|分數:10000
+時間|全球一共分成幾個時區？|24|12|15|60|說明:一天 24 小時，地球 360 度，每 15 度一個時區。|分數:10000
+時間|Taipei 比 London 快 8 小時。Taipei 是 9 p.m.，London 是幾點？|1 p.m.|5 a.m.|1 a.m.|5 p.m.|分數:100000
+時間|Taipei 比 London 快 8 小時。London 是星期一 6 p.m.，Taipei 是？|星期二 2 a.m.|星期一 10 a.m.|星期一 2 a.m.|星期二 2 p.m.|分數:100000
+時間|Taipei 的時區是 +8，San Francisco 是 −8，相差幾小時？|16 小時|8 小時|0 小時|12 小時|分數:100000
+閱讀|Jay's magic show is in the gym.  Where is the show?|in the gym|in the park|in the library|at home|分數:10
+閱讀|It's 7 a.m. David is sleeping.  What is David doing?|He is sleeping.|He is eating.|He is running.|He is reading.|分數:10
+閱讀|There are two cats and a dog in the house.  How many dogs are there?|one|two|three|four|分數:10
+閱讀|課本中，Jay 的魔術表演是星期幾？|Tuesday|Thursday|Sunday|Friday|分數:100
+閱讀|課本中，Jay 的魔術表演是幾點？|7:30 p.m.|7:30 a.m.|7:13 p.m.|3:30 p.m.|分數:100
+閱讀|At 12:10, David and his classmates are having lunch.  What are they doing?|eating|sleeping|running|chatting online|分數:100
+閱讀|課本中，David 在 14:00 時正在做什麼？|playing basketball|having lunch|chatting with a friend|running to school|分數:1000
+閱讀|課本中，David 在 23:00 時正在做什麼？|chatting with his friend|sleeping|playing basketball|having dinner|分數:1000
+閱讀|It's 8 o'clock. David and his brother are running. "We're late!" David says.  Where are they going?|to school|to bed|to the magic show|to the gym|分數:1000
+閱讀|Mom: It's 11 p.m. Go to bed now.  David: OK, Mom. Bye, Ken!  Who is David talking to at the end?|Ken|his mom|his brother|his teacher|分數:10000
+閱讀|A: Can you go to the show with me?  B: What day is it?  A: Friday.  B: Oh, no. I have a piano class on Friday.  Can B go to the show?|No, B can't.|Yes, B can.|No, it isn't.|Yes, it is.|分數:10000
+閱讀|Ben: Good morning, Daniel.  Daniel: Good evening, Ben.  Why are their greetings different?|They are in different time zones.|They are not friends.|Daniel is sleeping.|Ben is late for school.|分數:10000
+閱讀|There is a show at 7:30 p.m. It takes 30 minutes to get there, and we want to eat for one hour first.  What time do we start eating?|6:00 p.m.|6:30 p.m.|7:00 p.m.|5:30 p.m.|說明:7:30 往回推 30 分鐘是 7:00，再往回推 1 小時是 6:00。|分數:100000
+閱讀|It's 7 p.m. in Taipei. Ting is having dinner. Nada is in Abu Dhabi, and it's 3 p.m. there.  Which is true?|It's afternoon in Abu Dhabi.|Nada is having dinner.|It's morning in Taipei.|Ting is in Abu Dhabi.|分數:100000
+閱讀|There are ten students in the gym. Four are playing basketball, and three are dancing. The others are resting.  How many students are resting?|three|four|seven|ten|分數:100000
+挑戰|用英文說出現在的時間：It's ___.|分數:10
+挑戰|用英文說出今天星期幾，還有明天星期幾。|分數:10
+挑戰|一位隊員比動作，隊友用 He / She is ___ing. 猜，猜對 2 個就成功。|分數:100
+挑戰|全隊一起做一個動作，用 We are ___ing. 說出來。|分數:100
+挑戰|用 what、where、what time 各問一個問題，由隊友用英文回答。|分數:1000
+挑戰|用 There is 和 There are 各說一句教室裡的東西。|分數:1000
+挑戰|兩人演一段電話：邀請朋友去看表演，要說出地點、星期幾和時間。|分數:10000
+挑戰|看圖或憑記憶，說出 David 一天中的 3 件事，要用現在進行式。|分數:10000
+挑戰|用英文說出你一天的故事，至少 4 句，每句都要有時間。例：At 7 o'clock, I am sleeping.|分數:100000
+挑戰|老師說一個台北的時間，全隊在 20 秒內用英文說出倫敦的時間（倫敦比台北慢 8 小時）。|分數:100000
+
+=== 國一上 總複習
+單字|「星期三」的英文是？|Wednesday|Wendesday|Wednsday|Wedensday
+單字|teacher 的意思是？|老師|學生|醫生|護士
+單字|「廚房」的英文是？|kitchen|chicken|kitten|kitchan
+單字|「早餐」的英文是？|breakfast|lunch|dinner|snack
+單字|happy 的相反詞是？|sad|glad|busy|hungry
+單字|tall 的相反詞是？|short|small|long|big
+單字|「十二」的英文是？|twelve|twenty|twelfth|twelf
+單字|My mother's brother is my ___.|uncle|aunt|cousin|grandfather
+單字|「圖書館」的英文是？|library|liberty|lobby|lab
+單字|I'm thirsty. I want some ___.|water|bread|rice|cake
+單字|「橡皮擦」的英文是？|eraser|ruler|marker|crayon
+單字|My sister is a ___. She works in a hospital.|nurse|cook|farmer|driver
+單字|Ten plus five is ___.|fifteen|fifty|five|fourteen
+文法|I ___ a student.|am|is|are|be
+文法|Lily and I ___ good friends.|are|am|is|be
+文法|___ that your bike? Yes, it is.|Is|Are|Am|Do
+文法|These ___ my books.|are|is|am|be
+文法|This is ___ apple.|an|a|two|these|說明:母音開頭的字前面用 an。
+文法|She ___ to school every day.|goes|go|going|is go|說明:主詞是第三人稱單數，現在簡單式動詞要加 s / es。
+文法|___ your brother like baseball?|Does|Do|Is|Are
+文法|We don't ___ TV in the morning.|watch|watches|watching|to watch
+文法|Tom ___ have a pet.|doesn't|don't|isn't|aren't
+文法|Look! The kids ___ in the park.|are playing|play|plays|is playing
+文法|My cat can ___ very high.|jump|jumps|jumping|to jump|說明:can 後面接原形動詞。
+文法|___ quiet, please.|Be|Is|Are|Do
+文法|This is Amy. ___ is my classmate.|She|Her|He|Hers
+文法|That is ___ book.（Tom 的書）|Tom's|Tom|Toms|Tom is
+文法|I have two ___.|boxes|box|boxs|boxies
+文法|___ is that man? He is my teacher.|Who|What|Where|How
+文法|___ old are you?|How|What|Who|Where
+會話|A: How are you?  B: ___|I'm fine, thank you.|I'm Amy.|I'm twelve.|Nice to meet you.
+會話|A: What's your name?  B: ___|My name is Ben.|I'm fine.|It's a pen.|Yes, I am.
+會話|A: Where is my pen?  B: ___|It's on the desk.|It's red.|It's ten.|It's my pen.
+會話|A: What time is it?  B: ___|It's seven thirty.|It's Monday.|It's hot.|It's my watch.
+會話|A: Thank you.  B: ___|You're welcome.|Yes, please.|I'm sorry.|Excuse me.
+會話|A: Can you swim?  B: ___|Yes, I can.|Yes, I do.|Yes, I am.|Yes, you can.
+會話|A: Nice to meet you.  B: ___|Nice to meet you, too.|Goodbye.|Thank you.|How are you?
+會話|A: What day is today?  B: ___|It's Friday.|It's sunny.|It's nine o'clock.|It's my birthday.
+發音|哪個字的 a 唸 /æ/（像 cat）？|bag|cake|name|car
+發音|哪個字的 a 唸 /e/（像 make）？|game|hat|map|bad
+發音|哪個字的母音和 home 一樣？|nose|hot|box|dog
+發音|哪個字的母音和 cup 一樣？|bus|cute|use|blue
+發音|哪個字的 e 唸 /i/（像 he）？|she|bed|red|pen
+發音|哪個字的母音和其他三個不一樣？|five|sit|big|fish
+挑戰|用英文自我介紹三句：名字、年齡、喜歡的東西。
+挑戰|30 秒內說出 5 個家庭成員的英文（例：father, mother⋯）。
+挑戰|用 This is / That is 介紹教室裡的 3 樣東西。
+挑戰|全隊用 be + V-ing 說出 3 件你們現在正在做的事。
+挑戰|一人用 Can you ___? 問問題，另一人用 Yes, I can. / No, I can't. 回答，連續問 3 題。
+挑戰|從 one 數到 twenty，中間不能停。
+
+=== 國二上 總複習
+單字|yesterday 的意思是？|昨天|明天|今天|後天
+單字|「上週末」的英文是？|last weekend|next weekend|this weekend|every weekend
+單字|「感冒」的英文是？|a cold|a cool|a coat|a cough
+單字|delicious 的意思是？|美味的|危險的|昂貴的|便宜的
+單字|「機場」的英文是？|airport|airplane|airline|seaport
+單字|expensive 的相反詞是？|cheap|cheep|easy|heavy
+單字|I'm ___ in music. I want to learn the guitar.|interested|interesting|interest|interests|說明:人「感到」有興趣用 -ed；事物「令人」有興趣用 -ing。
+單字|The movie is ___. I want to see it again.|exciting|excited|excite|excites
+單字|「旅行」的英文是？|trip|trap|tip|trick
+單字|「醫院」的英文是？|hospital|hotel|hostel|hospitel
+單字|Please ___ the light. It's too dark.|turn on|turn off|turn down|turn around
+單字|「明年」的英文是？|next year|last year|this year|every year
+文法|I ___ at home last night.|was|am|were|is
+文法|They ___ in Tainan two years ago.|were|was|are|be
+文法|She ___ a movie yesterday.|watched|watches|watch|watching
+文法|We ___ to the zoo last Sunday.|went|go|goes|goed
+文法|___ you see the game last night?|Did|Do|Were|Are
+文法|He didn't ___ breakfast this morning.|eat|ate|eats|eating|說明:didn't 後面接原形動詞。
+文法|What ___ you doing at eight last night?|were|did|are|was|說明:過去進行式是 was / were + V-ing。
+文法|I ___ visit my grandparents tomorrow.|will|did|am|was
+文法|Look at the clouds. It's going to ___.|rain|rains|rained|raining
+文法|My bag is ___ than yours.|heavier|heavy|heaviest|more heavy
+文法|This is the ___ book in the library.|most interesting|more interesting|interestingest|interesting
+文法|Ken runs ___ than Tom.|faster|fast|fastest|more fast
+文法|How ___ water do you drink every day?|much|many|long|often|說明:不可數名詞用 How much；可數名詞用 How many。
+文法|I enjoy ___ basketball after school.|playing|play|to play|played|說明:enjoy 後面接 V-ing。
+文法|She wants ___ a doctor.|to be|be|being|is|說明:want 後面接 to + 原形動詞。
+文法|I didn't go to school ___ I was sick.|because|so|but|or
+文法|It was raining, ___ we stayed home.|so|because|but|if
+會話|A: How was your weekend?  B: ___|It was great.|It is great.|I'm great.|Yes, it was.
+會話|A: What's wrong?  B: ___|I have a headache.|I'm fine, thanks.|That's right.|Nothing wrong.
+會話|A: How much is this T-shirt?  B: ___|It's 300 dollars.|It's large.|It's blue.|It's cotton.
+會話|A: Would you like some tea?  B: ___|Yes, please.|Yes, I would like.|Yes, I do.|Yes, you would.
+會話|A: What will you do this summer?  B: ___|I'll go to Japan.|I went to Japan.|I goes to Japan.|I'm going Japan.
+會話|A: Excuse me. How can I get to the station?  B: ___|Go straight and turn left.|It's at seven.|By the way.|I don't think so.
+會話|A: Where were you last night?  B: ___|I was at my aunt's house.|I am at home.|I will be home.|I went home tomorrow.
+拼字|play 的過去式是？|played|plaied|playd|plaid
+拼字|study 的過去式是？|studied|studyed|studed|studid
+拼字|stop 的過去式是？|stopped|stoped|stopt|stopd
+拼字|buy 的過去式是？|bought|buyed|brought|boughted
+拼字|big 的比較級是？|bigger|biger|more big|biggest
+拼字|happy 的最高級是？|happiest|happyest|most happy|happier
+挑戰|用過去式說出你上週末做的 3 件事。
+挑戰|用 I'm going to ___. 說出你寒假的 2 個計畫。
+挑戰|用比較級比較兩位同學，說 2 句（例：Ann is taller than Ben.）。
+挑戰|說出 5 個不規則動詞的過去式（例：go → went）。
+挑戰|兩人對話：A 問 What did you do last night? B 用過去式回答，再反問 A。
+挑戰|用 because 說一句你喜歡某個科目的原因。
+
+=== 國三上 總複習
+單字|environment 的意思是？|環境|政府|經驗|設備
+單字|「經驗」的英文是？|experience|experiment|expensive|expert
+單字|successful 的意思是？|成功的|有用的|幸運的|健康的
+單字|「發明」的動詞是？|invent|invite|invest|insist
+單字|pollution 的意思是？|污染|人口|解決|政治
+單字|「志工」的英文是？|volunteer|vegetable|visitor|voter
+單字|We should ___ water. Don't waste it.|save|spend|waste|lose
+單字|「溫度」的英文是？|temperature|temper|weather|climate
+單字|「害怕的」的英文是？|afraid|angry|alone|awake
+單字|international 的意思是？|國際的|國家的|傳統的|全國的
+文法|I ___ lived here for ten years.|have|has|had|am
+文法|She has ___ the book already.|read|reads|reading|readed
+文法|Have you ever ___ to Japan?|been|gone|go|went|說明:have been to 是「去過」（已經回來）；have gone to 是「去了」（還沒回來）。
+文法|We have known each other ___ 2020.|since|for|from|in|說明:since + 時間點；for + 一段時間。
+文法|He has worked here ___ three years.|for|since|from|in
+文法|I haven't finished my homework ___.|yet|already|ever|since
+文法|English ___ in many countries.|is spoken|speaks|is speaking|spoken|說明:被動語態是 be 動詞 + 過去分詞。
+文法|This bridge ___ in 1990.|was built|built|is built|was building
+文法|The cake was made ___ my mom.|by|for|with|of
+文法|The girl ___ is singing is my sister.|who|which|whom|what
+文法|This is the book ___ I bought yesterday.|that|who|where|what
+文法|I have a friend ___ lives in Canada.|who|which|he|whom
+文法|He is too tired ___ walk.|to|so|that|for
+文法|The box is so heavy ___ I can't carry it.|that|to|as|for
+文法|It takes me 20 minutes ___ to school.|to walk|walking|walk|walked
+文法|___ English every day is important.|Speaking|Speak|Spoken|Speaks|說明:動名詞 V-ing 可以當主詞。
+文法|My father used to ___ baseball, but he doesn't now.|play|playing|played|plays
+會話|A: Have you finished your report?  B: ___|Not yet.|Yes, I do.|No, I didn't.|Not already.
+會話|A: How long have you lived here?  B: ___|For five years.|Five years ago.|In five years.|At five.
+會話|A: Do you mind if I open the window?  B: ___|Not at all.|Yes, please.|You're welcome.|That's all.|說明:回答 Not at all 表示「不介意」，可以開。
+會話|A: I failed the test.  B: ___|Don't give up. Try again.|Congratulations!|Good for you.|Me neither.
+會話|A: What do you think of the movie?  B: ___|I think it's touching.|I watched it.|It's at nine.|I think so.
+會話|A: Could you tell me where the post office is?  B: ___|It's next to the bank.|It's open.|Yes, I could.|I'm sorry to hear that.
+拼字|write 的過去分詞是？|written|wrote|writed|writen
+拼字|go 的過去分詞是？|gone|went|goed|going
+拼字|see 的過去分詞是？|seen|saw|seed|sawn
+拼字|eat 的過去分詞是？|eaten|ate|eated|eat
+拼字|take 的過去分詞是？|taken|took|taked|takeen
+拼字|build 的過去分詞是？|built|builded|build|builted
+挑戰|用現在完成式說 2 件你「做過」的事（例：I have been to Tainan.）。
+挑戰|用被動語態描述教室裡的 2 樣東西（例：The board is cleaned every day.）。
+挑戰|用 who 或 which 說一句介紹同學或物品的句子。
+挑戰|用 too ... to 和 so ... that 各說一句。
+挑戰|說出你的新年新希望和原因：I want to ___ because ___.
+挑戰|30 秒內說出 5 個不規則動詞的三態（例：go-went-gone）。
+
+=== 跨年特別題（各年級通用）
+單字|countdown 的意思是？|倒數計時|煙火|午夜|慶祝
+單字|「煙火」的英文是？|fireworks|firewords|fireplace|firemen
+單字|midnight 的意思是？|午夜十二點|中午|清晨|傍晚
+單字|celebrate 的意思是？|慶祝|計畫|邀請|分享
+單字|New Year's resolution 的意思是？|新年新希望|新年禮物|新年假期|新年派對
+單字|Happy New ___!|Year|Day|Night|Party
+單字|「十二月」的英文是？|December|November|October|September
+單字|「一月」的英文是？|January|February|June|July
+單字|12 月 31 日是 New Year's ___.|Eve|Day|End|Week|說明:New Year's Eve 是除夕（12/31）；New Year's Day 是元旦（1/1）。
+文法|I ___ go to bed late tonight. It's New Year's Eve!|will|did|was|have
+文法|We are going to ___ the fireworks tonight.|watch|watched|watching|watches
+文法|I want ___ more books next year.|to read|read|reading|reads
+文法|Last year I ___ to Taipei for the countdown.|went|go|will go|goes
+文法|___ you stay up until midnight tonight?|Will|Did|Are|Have
+會話|A: Happy New Year!  B: ___|Happy New Year to you, too!|Thank you, I'm fine.|Yes, it is.|You're welcome.
+會話|A: What's your New Year's resolution?  B: ___|I want to exercise more.|It's January 1.|I'm happy.|Yes, I do.
+會話|A: When does the countdown start?  B: ___|At 11:59 p.m.|On the fireworks.|In the night sky.|It's fun.
+發音|哪個字的母音和 year 一樣？|ear|bear|wear|pear
+發音|哪個字的母音和 night 一樣？|light|list|lit|knit
+挑戰|全隊一起用英文從 ten 倒數到 one，最後大喊 Happy New Year!
+挑戰|每位隊員用英文說一個新年新希望：I want to ___ in 2027.
+挑戰|用英文依序說出 12 個月份（January 到 December）。
+挑戰|用 I will ___. 說出你明年要做的 3 件事。
