@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>英語百萬擂台</title>
+<meta name="claude:search" content="給英語課堂用的分組百萬闖關問答。老師投影大畫面，各隊的角色沿著階梯往一百萬分爬，輪到的隊伍從題板自選類別和分數（10 分到 10 萬分），全班用手機同時作答，一半以上答對就得分往上爬。旁邊即時顯示每位學生是作答中、已作答、離開或離線，另有答對率與常錯題目。畫面是平面插畫風，預設為貓狗樂園，另有聖誕、跨年、農曆新年、海底和太空主題，類似益智搶答節目或百萬問答遊戲。">
+<style>
+/* 設計：平面、留白、單一主色。沒有漸層與發光，層次靠大小與色塊 */
+body{margin:0;min-height:100vh;color:var(--ink);font:17px/1.5 var(--ff);overflow-x:clip;background:var(--bg);position:relative;z-index:0;--sh:clamp(420px,72vh,900px)}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+button,input,select{font:inherit;color:inherit;min-height:46px;border-radius:12px}
+button{cursor:pointer;border:0;padding:0 18px;background:var(--soft);transition:background .15s,transform .15s}button:disabled{cursor:default;opacity:.4}
+button:not(:disabled):hover{background:color-mix(in srgb,var(--main) 18%,#fff)}
+input,select{width:100%;border:1px solid var(--line);background:#fff;padding:8px 12px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}[hidden]{display:none!important}
+.go,.go:not(:disabled):hover{background:var(--main);color:#fff;font-size:20px;min-height:52px;padding:0 30px}.go:not(:disabled):hover{background:color-mix(in srgb,var(--main) 86%,#000)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes hop{50%{transform:translateY(-12%)}}
+@keyframes fall{from{transform:translate(0,-12%)}to{transform:translate(20px,112cqh)}}
+.app{max-width:1600px;margin:auto;padding:18px clamp(12px,1.800vw,30px) 28px;display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){.app{grid-template-columns:minmax(0,1fr) 330px;align-items:start}}
+#top{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;margin-bottom:8px}
+#top h1{font-size:clamp(30px,3.200vw,46px);line-height:1.15;letter-spacing:.06em}#top span{margin-left:auto}#top h1,#top b,#top span{background:#fff;border-radius:99px;padding:.18em .75em .24em .85em}#top b,#top span{font-size:17px;padding:4px 16px}#top span:empty,#top b:empty{display:none}
+/* 舞台 */
+#sky{position:absolute;inset:0}
+#air i{position:absolute;top:0;border-radius:50%;background:#fff;animation:fall linear infinite}
+:root[data-skin=sea] #air i{background:none;border:1.500px solid #ffffff99;animation-direction:reverse}:root:is([data-skin=space],[data-skin=pets],[data-skin=ny],[data-skin=cny]) #air{display:none}
+#stage{position:relative;isolation:isolate;aspect-ratio:16/5.500;container-type:size}
+.stp{position:absolute;width:8.200%;height:11.500%;transform:translateY(100%);border-radius:.7cqw;background:var(--sh1);display:grid;place-items:center;font-size:clamp(10px,1.750cqw,25px);line-height:1;white-space:nowrap;color:#fff}
+.stp.lit,.stp.top{background:var(--acc)}
+#cup{position:absolute;width:6.800%;left:91.700%}
+:root[data-skin=pets] .star,:root:not([data-skin=pets]) .bowl{display:none}
+.pawn{position:absolute;width:4.500%;transition:left 1.1s ease-in-out,bottom 1.1s ease-out}
+.pawn svg{display:block;width:100%;height:auto;border-radius:50%;box-shadow:0 0 0 .22cqw #fff}
+.pawn.cur svg{box-shadow:0 0 0 .32cqw var(--acc);animation:hop 1.100s ease-in-out infinite}
+/* 題板 */
+#pick{margin-top:clamp(8px,1.300vw,20px)}#pick h2{display:flex;align-items:center;gap:12px;font-size:clamp(21px,2.100vw,31px);line-height:1.2;margin-bottom:0;background:#fff;border-radius:22px 22px 0 0;padding:12px 14px 0}#pick h2 .tok{width:50px;height:50px;border-radius:50%;box-shadow:0 0 0 3px #fff;flex:none}
+#shopb{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:18px;white-space:nowrap;flex:none}
+.bd{display:grid;grid-template-columns:minmax(66px,1.200fr) repeat(5,minmax(0,1fr));gap:8px;background:#fff;border-radius:0 0 22px 22px;padding:12px 14px 14px}
+.bd b{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 12px;padding:0 6px;font-size:clamp(18px,1.600vw,24px);line-height:1.15}
+.bd b .gl{grid-row:span 2;font-size:24px;color:var(--c)}.bd b span{align-self:end}.bd b small{font-size:13px;line-height:1.2;color:var(--mut);align-self:start}
+.bd button{padding:0;font-size:clamp(19px,1.800vw,28px);min-height:49px;background:var(--soft)}
+.bd [data-v="1"]{background:color-mix(in srgb,var(--main) 15%,var(--soft))}.bd [data-v="2"]{background:color-mix(in srgb,var(--main) 32%,var(--soft))}.bd [data-v="3"]{background:color-mix(in srgb,var(--main) 76%,var(--soft));color:#fff}.bd [data-v="4"]{background:var(--main);color:#fff}
+.bd button:not(:disabled):hover{background:var(--acc);color:#fff}
+.bd button:disabled{background:none;color:#b4bdc4;opacity:1;box-shadow:inset 0 0 0 1px var(--line);text-decoration:line-through}
+@media(max-width:760px){.bd{gap:5px;padding:9px}.bd b{grid-template-columns:1fr;place-content:center;padding:0}.bd b small,.bd b .gl{display:none}}
+/* 題目 */
+#q{background:#fff;border-radius:26px;animation:rise .3s ease-out}
+.qh{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;min-height:96px;margin:0 clamp(18px,2.600vw,38px);border-bottom:1px solid var(--line);color:var(--mut)}
+.tag{display:flex;align-items:center;gap:12px;font-size:clamp(22px,2.200vw,31px);color:var(--ink)}.tag .gl{color:var(--c)}.tag em{font-style:normal;color:var(--acc)}.qh>span:nth-child(2){flex:1 1 200px}
+#time{position:relative;width:72px;height:72px;display:grid;place-items:center;font-size:30px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}#time:empty{display:none}
+#time svg{position:absolute;inset:0;transform:rotate(-90deg)}#time circle{fill:none;stroke:var(--soft);stroke-width:6}#time circle+circle{stroke:var(--main);stroke-linecap:round;transition:stroke-dashoffset 1s linear}#time.low circle+circle{stroke:var(--acc)}
+.qt{font-size:clamp(27px,3.400vw,52px);line-height:1.4;text-align:center;text-wrap:balance;padding:clamp(20px,3vw,46px) clamp(18px,3vw,48px);overflow-wrap:anywhere;white-space:pre-line}
+.ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;padding:0 clamp(18px,2.600vw,38px)}
+.ops li{display:flex;gap:18px;align-items:center;background:var(--soft);border-radius:18px;padding:12px 22px 12px 16px;min-height:82px;font-size:clamp(21px,2.200vw,33px);line-height:1.25;transition:opacity .3s,background .3s}
+.ops b{flex:none;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--main);font-size:25px}
+.ops em{margin-left:auto;font-style:normal;font-size:18px;white-space:nowrap}
+.ops .right{background:var(--ok);color:#fff}.ops .right b{color:var(--ok)}.ops .dim{opacity:.5}
+#aft{padding:0 clamp(18px,2.600vw,38px) clamp(20px,2.600vw,36px)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;align-items:center}
+.acts [data-life]{display:flex;align-items:center;gap:8px;padding-left:9px}.acts .ic{width:30px;height:30px}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;padding-top:20px}
+.res li,.res button{display:flex;gap:12px;align-items:center;border-radius:16px;padding:11px 14px;text-align:left;box-shadow:inset 0 0 0 1px var(--line);background:#fff;line-height:1.4;color:var(--mut)}.res .tok{width:48px;flex:none}.res strong{display:block;color:var(--ink);font-size:18px}.res .up{background:color-mix(in srgb,var(--acc) 16%,#fff);box-shadow:none;color:var(--ink)}
+.why{background:var(--soft);border-radius:14px;padding:13px 18px;margin-top:18px}
+/* 隊伍面板 */
+#side{background:#fff;border-radius:22px;padding:16px;display:grid;gap:12px}
+#room{display:flex;align-items:center;justify-content:space-between;gap:10px;line-height:1.35;color:var(--mut);padding:0 4px}#room b{font-size:36px;line-height:1.1;color:var(--ink);letter-spacing:.08em}#room button{margin-top:4px;font-size:15px;min-height:44px}
+#teams{gap:4px!important}
+.tm{border-radius:16px;padding:11px 10px}.tm.on{background:var(--soft)}
+.th{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center}.th .tok{width:46px;display:block}.th strong{line-height:1.2;font-size:18px}.th>span{display:flex;align-items:center;font-size:23px;font-variant-numeric:tabular-nums}
+.th button{padding:0;width:28px;min-height:32px;background:none;color:var(--mut);font-size:18px}
+.pg{display:none}
+.inv{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:7px 0 0 54px;font-size:15px}.inv span{display:flex;align-items:center;gap:4px}.inv .ic{width:23px;height:23px}.inv .c{margin-right:4px}
+.mem{display:flex;flex-wrap:wrap;gap:2px 10px;margin:6px 0 0 54px}
+.mem li{display:flex;align-items:center;gap:5px;font-size:14px;line-height:1.55;color:var(--mut)}.mem li::before{content:"";width:8px;height:8px;border-radius:50%;background:#7fc3a0;flex:none}.mem .w::before{background:#fff;box-shadow:inset 0 0 0 1.500px #9aa7b0}
+.mem .done{color:var(--ink)}.mem .done::before{background:var(--ok)}.mem .away{color:#9a4310}.mem .away::before{background:#e9823a}.mem .off{color:#68747d;text-decoration:line-through}.mem .off::before{background:#c4ccd2}
+.tools{display:flex;flex-wrap:wrap;gap:8px}.tools button{flex:1 1 auto;font-size:15px;padding:0 10px}
+/* 視窗 */
+#ov{position:fixed;inset:0;background:#1c262e99;display:none;place-items:center;padding:20px;z-index:10}#ov.open{display:grid}
+#card{background:#fff;border-radius:26px;width:min(900px,100%);max-height:calc(100vh - 40px);overflow:auto;padding:clamp(20px,3vw,40px);animation:rise .25s ease-out}
+#card>h2{font-size:clamp(28px,3.600vw,42px);line-height:1.2;margin-bottom:6px}#card h3{font-size:21px;margin:24px 0 6px}#card>p{color:var(--mut)}
+#hero{position:relative;height:clamp(110px,15vh,190px);margin:calc(-1*clamp(20px,3vw,40px)) calc(-1*clamp(20px,3vw,40px)) 18px;overflow:hidden;display:grid;place-items:center}#hero svg{position:absolute;inset:0;width:100%;height:100%}
+#hero h2{position:relative;font-size:clamp(34px,5vw,58px);letter-spacing:.12em;color:var(--ink);background:#fff;border-radius:99px;padding:.12em .7em .16em .8em;line-height:1.25}
+.f{display:grid;gap:6px;margin-top:14px}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:0 14px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg button{min-width:56px}.seg .on,.seg .on:hover{background:var(--main)!important;color:#fff}
+.thm{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}@media(max-width:620px){.thm{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.thm button{padding:0 0 6px;overflow:hidden;font-size:15px;border-radius:14px}.thm svg{display:block;width:100%;height:auto;margin-bottom:5px}.thm .on{box-shadow:0 0 0 3px var(--acc)}
+#names{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,185px),1fr));gap:10px;margin-top:14px}#names label{display:flex;gap:10px;align-items:center}#names svg{width:46px;flex:none}
+.join{display:grid;grid-template-columns:auto minmax(0,1fr);gap:30px;align-items:center;margin-top:18px}@media(max-width:620px){.join{grid-template-columns:minmax(0,1fr)}}
+#qr{padding:12px;background:#fff;border:1px solid var(--line);border-radius:16px;width:max-content}#qr:empty{display:none}#qr img,#qr canvas{width:220px;height:220px}.code{font-size:clamp(60px,9vw,108px);line-height:1;color:var(--main);letter-spacing:.08em}.url{overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;margin-top:8px}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line)}@media(max-width:600px){td,th{font-size:14px;padding:6px 3px}}
+.rank li{display:grid;grid-template-columns:2ch 52px minmax(0,1fr) auto;gap:12px;align-items:center;border-top:1px solid var(--line);padding:10px 8px;font-size:20px}
+.pod{display:flex;justify-content:center;align-items:end;gap:10px;margin:22px 0 18px}.pod div{flex:0 1 200px;text-align:center;font-size:20px}.pod .tok{width:84px}.pod .p1 .tok{width:120px}
+.pod span{display:block;margin:6px 0 8px}.pod i{display:grid;place-content:center;font-style:normal;font-size:28px;line-height:1.200;border-radius:14px 14px 0 0;height:84px;background:var(--soft)}.pod i small{font-size:17px}.pod .p1 i{height:136px;background:var(--acc);color:#fff;font-size:38px}.pod .p3 i{height:62px}
+.pt{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.pt button{display:flex;align-items:center;gap:8px;padding:4px 16px 4px 6px}.pt .tok{width:38px}.pt .on{box-shadow:0 0 0 2.500px var(--main);background:#fff}
+.gds{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;margin-top:16px}
+.gds button{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 14px;text-align:left;background:#fff;padding:14px;border-radius:18px;box-shadow:inset 0 0 0 1px var(--line);font-size:15px;line-height:1.45;color:var(--mut)}.gds .ic{width:56px;height:56px}.gds strong{display:block;font-size:19px;color:var(--ink)}.gds .pr{grid-column:1/-1;display:flex;align-items:center;gap:6px;font-size:20px;color:var(--ink);margin-top:4px}.gds .pr small{margin-left:auto;font-size:14px;color:var(--mut)}
+#phone{position:fixed;right:16px;bottom:16px;width:min(340px,calc(100vw - 32px));height:min(620px,80vh);z-index:8;background:#26323d;border-radius:30px;padding:10px;display:flex;flex-direction:column;gap:6px}#phone iframe{flex:1;border:0;border-radius:22px;background:#fff}#phone button,#phone button:hover{background:#3d4b57;color:#fff;border-radius:20px}
+#clk{position:fixed;left:22px;bottom:22px;width:290px;z-index:15;background:#fff;border-radius:24px;padding:10px 16px 16px;box-shadow:0 6px 30px #1c262e40;display:grid;gap:12px;justify-items:center}
+#ckh{width:100%;display:flex;align-items:center;justify-content:space-between;cursor:move;touch-action:none;font-size:18px}
+#ckf{position:relative;width:196px;height:196px;display:grid;place-items:center;font-size:84px;line-height:1;font-variant-numeric:tabular-nums}#ckf svg{position:absolute;inset:0;transform:rotate(-90deg)}#ckf circle{fill:none;stroke:var(--soft);stroke-width:9}#ckf circle+circle{stroke:var(--main);stroke-linecap:round}
+#clk.low #ckf circle+circle{stroke:var(--acc)}#clk.fin{background:var(--acc);color:#fff}#clk.fin #ckf{font-size:46px}#clk.fin button{color:var(--ink)}#clk.fin #ckr{color:#fff}
+#cks{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:100%}#cks button{padding:0}#cks .on{background:var(--main);color:#fff}#clk.fin #cks .on{color:#fff}
+#ckb{display:grid;grid-template-columns:1fr 1.500fr;gap:8px;width:100%}#ckb #ckr{background:var(--main);color:#fff;font-size:19px;min-height:54px}
+#toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 24px;border-radius:14px;z-index:20;width:max-content;max-width:92vw}
+</style>
+</head>
+<body>
+<div id="scene"><div id="sky"></div><div id="air"></div></div>
+<div class="app">
+<main>
+  <div id="top"><h1>百萬擂台</h1><b id="bankN"></b><span id="rnd"></span></div>
+  <section id="play"><div id="stage"><div id="steps"></div><svg id="cup" viewBox="0 0 60 56" aria-hidden="true"><path class="star" d="m30 3 8 16.500 18 2.600-13 12.700 3.100 18L30 44.300l-16.100 8.500 3.100-18L4 22.100l18-2.600z" fill="#f2c14e"/><g class="bowl"><path d="M24 12a5 5 0 0 1 9-3 5 5 0 0 1 9 3q-1 6-9 10-8-4-9-10z" fill="#e58c8c" transform="translate(-3 0)"/><path d="M9 30q21-13 42 0z" fill="#8f5a34"/><circle cx="21" cy="27" r="3.500" fill="#a86d42"/><circle cx="30" cy="25" r="3.500" fill="#a86d42"/><circle cx="39" cy="27" r="3.500" fill="#a86d42"/><path d="M7 29h46l5 25q0 2-2 2H4q-2 0-2-2z" fill="#fff"/><path d="M7 29h46l.8 4H6.200z" fill="#dfe6ea"/><path d="M23 40.500a3.200 3.200 0 1 1 3 4.500h8a3.200 3.200 0 1 1-3 4.500h-5a3.200 3.200 0 1 1-3-4.500 3.200 3.200 0 0 1 0-4.500z" fill="#e9823a" opacity="0"/><circle cx="30" cy="47" r="4" fill="#e9823a"/><circle cx="24" cy="43" r="2.100" fill="#e9823a"/><circle cx="28" cy="40.500" r="2.100" fill="#e9823a"/><circle cx="32.500" cy="40.500" r="2.100" fill="#e9823a"/><circle cx="36" cy="43" r="2.100" fill="#e9823a"/></g></svg><div id="pawns"></div></div><div id="pick"></div></section>
+  <section id="q" hidden></section>
+</main>
+<aside id="side"><div id="room" hidden></div><div id="teams" style="display:grid;gap:8px"></div>
+  <div class="tools"><button class="ghost" id="ckopen">倒數時鐘</button><button class="ghost" id="stat">學生狀況</button><button class="ghost" id="mine" hidden>試用學生手機</button><button class="ghost" id="end">結束遊戲</button><button class="ghost" id="new">重新開始</button></div></aside>
+</div>
+<div id="phone" hidden><button id="phx">收起手機</button><iframe id="phf" title="學生手機畫面"></iframe></div>
+<section id="clk" hidden aria-label="倒數時鐘"><div id="ckh"><span>倒數時鐘</span><button id="ckx">收起</button></div><div id="ckf"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92"/><circle id="ckc" cx="100" cy="100" r="92" pathLength="100" stroke-dasharray="100"/></svg><span id="ckn" role="timer">30</span></div><div id="cks"></div><div id="ckb"><button id="ckp">暫停</button><button id="ckr">重新倒數</button></div></section>
+<div id="ov" role="dialog" aria-modal="true"><div id="card"></div></div>
+<div id="toast" role="status" hidden></div>
+<script src="firebase-config.js"></script>
+<script src="quiz-common.js"></script>
+<script>
+{
+/* ---------- 題庫（與大富翁共用 questions.txt） ---------- */
+const TY={v:{n:'單字',c:'#2f855a'},g:{n:'文法',c:'#c53030'},t:{n:'時間',c:'#2b6cb0'},p:{n:'發音',c:'#6b46c1'},c:{n:'挑戰',c:'#b4530f'}};
+const MAP={'單字':'v','文法':'g','時間':'t','句型':'t','會話':'t','閱讀':'t','發音':'p','拼字':'p','挑戰':'c'};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let LESSONS=[],BANK=[],DB=null,REAL=null,NETERR='';
+function parse(txt){const out=[];let cur=null;
+  txt.split(/\r?\n/).forEach(l=>{const m=l.match(/^\s*===\s*(.*?)\s*=*\s*$/);if(m){out.push(cur={name:m[1],qs:[]});return}
+    l=l.trim();if(!l||l[0]==='#')return;if(!cur)out.push(cur={name:'題庫',qs:[]});
+    const f=l.split('|').map(x=>x.trim()),ty=MAP[f[0]];if(!ty)return;let note='',lv=-1;
+    const r=f.slice(1).filter(x=>{const p=x.match(/^分數[:：]\s*([\d,]+)$/);if(p){lv=VAL.indexOf(+p[1].replace(/,/g,''));return false}if(/^說明[:：]/.test(x)){note=x.replace(/^說明[:：]\s*/,'');return false}return x});
+    if(ty==='c'?r[0]:r.length>2)cur.qs.push({ty,cat:f[0],q:r[0],a:r[1],w:r.slice(2,5),note,lv})});
+  out.forEach(b=>grade(b.qs));return out.filter(x=>x.qs.length)}
+/* 題庫行尾有寫「分數:1000」就照寫的；沒寫的，在同類別裡由簡單到難估計，平均分到五種分數 */
+function hard(q){const o=[q.a,...(q.w||[])].filter(Boolean);return q.q.length*.5+o.join('').length/(o.length||1)+(/哪一句|改成/.test(q.q)?15:0)+(/一樣/.test(q.q)?6:0)+(/[\u4e00-\u9fff]/.test(q.q)?0:8)}
+function grade(qs){[...new Set(qs.map(q=>q.cat))].forEach(c=>{const a=qs.filter(q=>q.cat===c&&q.lv<0).sort((x,y)=>hard(x)-hard(y));a.forEach((q,i)=>q.lv=Math.min(4,Math.floor(i*5/a.length)))})}
+
+/* ---------- 狀態 ---------- */
+const GK='million-show-game3',SKK='million-show-skin2';
+let S={phase:'setup',teams:[],turn:0,n:0,max:10,timer:30,used:[],cells:[],mode:'solo',stats:{},miss:{}};
+let P={},Q=null,offs=[],offA=null,tid=0,autoT=0,pubT=0,nT=4,seenReq,bots=[],demoRoom=null,tT;
+const net=()=>S.mode!=='solo'&&DB&&S.room,path=p=>'rooms/'+S.room+'/'+p;
+const save=()=>store.set(GK,JSON.stringify(S));
+const toast=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tT);tT=setTimeout(()=>$('toast').hidden=true,2600)};
+const inTeam=i=>Object.entries(P).filter(([,p])=>p&&+p.team===i).sort((a,b)=>a[1].seat-b[1].seat);
+const isOn=p=>p.on!==false;
+const board=()=>{const m=new Map();BANK.forEach(q=>{const c=m.get(q.cat)||{cat:q.cat,ty:q.ty,cells:[0,0,0,0,0]};c.cells[q.lv]=S.cells.includes(q.cat+q.lv)?0:1;m.set(q.cat,c)});return [...m.values()]};
+const left=()=>board().some(c=>c.cells.some(Boolean));
+function publish(){if(!net()||pubT)return;pubT=setTimeout(()=>{pubT=0;if(!net())return;
+  DB.set(path('state'),{skin:SKIN,title:'百萬擂台',phase:S.phase,shop:!!S.shop,turn:S.turn,n:S.n+1,max:S.max,t:Date.now(),
+    teams:S.teams.map(t=>({name:t.name,rung:t.rung,score:t.score,coin:t.coin,life:t.life,stars:0,pos:0})),
+    pick:S.phase==='play'&&!Q?board().map(c=>({cat:c.cat,color:TY[c.ty].c,cells:c.cells})):null,
+    q:Q?{id:Q.id,tag:Q.q.cat,val:Q.v,color:TY[Q.q.ty].c,text:Q.q.q,opts:Q.opts||null,open:Q.open,correct:Q.open?null:Q.opts?Q.ci:null,cut:Q.cut,poll:Q.poll,note:Q.open?'':Q.q.note,gain:Q.gain||null,pay:Q.pay||null,dbl:!!Q.dbl,only:!!Q.only,again:!Q.open&&canRetry()}:null})
+    .catch(()=>toast('同步失敗，請檢查網路或 Firebase 規則'))},50)}
+
+/* ---------- 舞台 ---------- */
+const hgt=i=>17+46*Math.pow(i/10,1.150)+(i%2?1.500:0),pX=i=>.6+i*9.070;
+$('cup').style.bottom=hgt(10)+13+'%';
+$('air').innerHTML=Array.from({length:22},(_,i)=>{const s=3+i%4*2;return `<i style="left:${i*41%100}%;width:${s}px;height:${s}px;opacity:${.35+i%3*.25};animation-duration:${9+i%5*3}s;animation-delay:-${i*2.300}s"></i>`}).join('');
+$('steps').innerHTML=PTS.map((p,i)=>`<div class="stp ${i===10?'top':''}" style="left:${pX(i)}%;bottom:${hgt(i)}%">${p}</div>`).join('');
+function skin(k){SKIN=SKINS[k]?k:'pets';document.documentElement.dataset.skin=SKIN;$('sky').innerHTML=scene(SKIN);const H=$('hero');if(H)H.firstChild.outerHTML=scene(SKIN)}
+function pawns(){const box=$('pawns');if(box.children.length!==S.teams.length||box.dataset.k!==SKIN){box.dataset.k=SKIN;box.innerHTML=S.teams.map((t,i)=>`<div class="pawn" title="${esc(t.name)}">${tokSVG(i)}</div>`).join('')}
+  const seen={};S.teams.forEach((t,i)=>{const k=seen[t.rung]=(seen[t.rung]??-1)+1,e=box.children[i];e.style.left=pX(t.rung)-.4+(k%2?4.500:0)+'%';e.style.bottom=hgt(t.rung)+(k>>1)*8.8+'%';e.classList.toggle('cur',i===S.turn&&S.phase==='play');e.style.zIndex=9-k});const mx=Math.max(0,...S.teams.map(t=>t.rung));document.querySelectorAll('.stp').forEach((e,i)=>e.classList.toggle('lit',i>0&&i<=mx))}
+function memState(k,p){if(!isOn(p))return['off','離線'];if(p.vis===false)return['away','離開畫面'];if(Q&&Q.open&&Q.opts)return Q.live[k]?['done','已作答']:['w','作答中'];return['','']}
+function side(){
+  $('room').hidden=!net();if(net())$('room').innerHTML=`<span>房間代碼<br><b>${esc(S.room)}</b></span><span>${Object.values(P).filter(isOn).length} 人在線<br><button class="ghost" id="qrb">加入畫面</button></span>`;
+  $('teams').innerHTML=S.teams.map((t,i)=>`<div class="tm ${i===S.turn&&S.phase==='play'?'on':''}"><div class="th">${tokSVG(i)}<strong>${esc(t.name)}</strong><span><button data-adj="${i}" data-d="-1" aria-label="${esc(t.name)}扣到下一階">−</button>${fmt(t.score)}<button data-adj="${i}" data-d="1" aria-label="${esc(t.name)}加到上一階">+</button></span></div><div class="pg"><i style="width:${t.rung*10}%"></i></div>${S.shop?`<div class="inv"><span class="c">${COIN}${t.coin}</span>${TOOLS.filter(x=>t.life[x.k]).map(x=>`<span title="${x.n}">${x.i}${t.life[x.k]}</span>`).join('')}</div>`:''}${net()?`<ul class="mem">${inTeam(i).map(([k,p])=>{const[c,l]=memState(k,p);return `<li class="${c}">${esc(p.seat)} ${esc(p.name)} ${l}</li>`}).join('')||'<li class="off">還沒有人加入</li>'}</ul>`:''}</div>`).join('')||'<p>開始遊戲後，這裡會即時顯示每一隊的學生。</p>'}
+function render(){
+  $('play').hidden=!!Q;$('q').hidden=!Q;$('bankN').textContent=S.bank||'';$('rnd').textContent=S.phase==='play'?`第 ${Math.min(S.n+1,S.max)} 題，共 ${S.max} 題`:'';
+  $('mine').hidden=S.mode!=='demo'||S.phase==='setup';
+  const t=S.teams[S.turn];
+  $('pick').innerHTML=S.phase==='play'?`<h2>${tokSVG(S.turn)}輪到${esc(t.name)}選類別和分數${S.shop?`<button id="shopb">${COIN}道具商店</button>`:''}</h2><div class="bd">${board().map(c=>`<b style="--c:${TY[c.ty].c}">${GL[c.cat]||GL["單字"]}<span>${esc(c.cat)}</span><small>${EN[c.cat]||""}</small></b>${c.cells.map((ok,i)=>`<button data-cat="${esc(c.cat)}" data-v="${i}" style="--k:${i*24}%" aria-label="${esc(c.cat)} ${fmt(VAL[i])} 分" ${ok?'':'disabled'}>${VN[i]}</button>`).join('')}`).join('')}</div>`:'';
+  side();requestAnimationFrame(()=>requestAnimationFrame(pawns));publish()}
+
+/* ---------- 出題與作答 ---------- */
+function ask(cat,v){if(Q||S.phase!=='play'||!board().some(c=>c.cat===cat&&c.cells[v]))return;
+  const ix=shuffle(BANK.map((q,i)=>q.cat===cat&&q.lv===v?i:-1).filter(i=>i>=0))[0];S.cells.push(cat+v);openQ(ix,VAL[v],false)}
+/* 再挑戰：同類別、難度最接近、還沒出過的題 */
+const spare=()=>{const L=VAL.indexOf(Q.v);return shuffle(BANK.map((q,i)=>q.cat===Q.q.cat&&q.a&&!S.used.includes(i)&&!S.cells.includes(q.cat+q.lv+'!')?i:-1).filter(i=>i>=0)).sort((a,b)=>Math.abs(BANK[a].lv-L)-Math.abs(BANK[b].lv-L))[0]};
+const canRetry=()=>!!(S.shop&&Q&&Q.opts&&!Q.open&&S.teams[S.turn].life.retry>0&&(Q.solo?!Q.win.includes(S.turn):Q.lost)&&spare()!==undefined);
+function retry(){if(!canRetry())return;const ix=spare(),v=Q.v,t=S.teams[S.turn];if(Q.solo)settle();t.life.retry--;Q=null;toast(t.name+'使用「再挑戰卡」！');openQ(ix,v,true)}
+function openQ(ix,val,only){const q=BANK[ix];S.used.push(ix);undo=[];const opts=q.a?shuffle([q.a,...q.w]):null;
+  Q={id:'q'+Date.now(),q,v:val,only,opts,ci:opts?opts.indexOf(q.a):-1,open:true,cut:null,poll:null,live:{},left:S.timer,win:[]};
+  save();render();drawQ();tickStart();
+  if(net()&&opts){offA=DB.on(path('answers/'+Q.id),v=>{if(!Q||!Q.open)return;Q.live=v||{};side();const L=$('cnt');if(L)L.textContent=count();
+    const on=Object.entries(P).filter(([,p])=>isOn(p));clearTimeout(autoT);if(on.length&&on.every(([k])=>Q.live[k]))autoT=setTimeout(reveal,1200)});if(S.mode==='demo')botAnswer()}}
+const count=()=>{const on=Object.entries(P).filter(([,p])=>isOn(p));return `${on.filter(([k])=>Q.live[k]).length} / ${on.length} 人已作答`};
+const LK=['half','poll','time','double'];
+const lifeBtns=t=>LK.filter(k=>(k==='time'?S.timer:k==='double'?S.shop:Q.opts&&net())).map(k=>`<button class="ghost" data-life="${k}" ${t.life[k]>0&&!(k==='double'&&Q.dbl)&&!(k==='half'&&Q.cut)?'':'disabled'}>${TOOL[k].i}${TOOL[k].n}<span>${t.life[k]}</span></button>`).join('');
+function drawQ(){const t=S.teams[S.turn],solo=!net();
+  $('q').innerHTML=`<div class="qh" style="--c:${TY[Q.q.ty].c}"><span class="tag">${GL[Q.q.cat]||GL["單字"]}${esc(Q.q.cat)}<em>${fmt(Q.v)} 分</em></span><span>${Q.opts?`全班一起作答，${Q.only?`${esc(t.name)}再挑戰，這題只有${esc(t.name)}計分`:`${esc(t.name)}過關得 ${fmt(Q.v)} 分，其他隊得一半`}`:`${esc(t.name)}單獨挑戰，成功得 ${fmt(Q.v)} 分`}</span><span id="time"></span></div>
+<h2 class="qt en">${esc(Q.q.q).replace(/ {2,}(?=B:)/g,'\n')}</h2>${Q.opts?`<ul class="ops en">${Q.opts.map((o,i)=>`<li data-x="${i}"><b>${'ABCD'[i]}</b>${esc(o)}<em></em></li>`).join('')}</ul>`:''}
+<div id="aft">${Q.opts?`<div class="acts">${solo?'':`<strong id="cnt">${count()}</strong>`}<button class="go" data-do="reveal">公布答案</button>${S.timer?`<button class="ghost" data-do="again2">重新倒數</button>`:""}<span id="lfs" style="display:contents">${lifeBtns(t)}</span></div>`:`<div class="acts"><button class="go" data-do="win">挑戰成功</button><button class="ghost" data-do="lose">沒成功，換下一隊</button>${S.timer?`<button class="ghost" data-do="again2">重新倒數</button>`:""}<span id="lfs" style="display:contents">${lifeBtns(t)}</span></div>`}</div>`;clock()}
+function clock(){const e=$('time');if(e&&Q){if(!S.timer||!Q.open)e.innerHTML='';else{if(!e.firstChild)e.innerHTML='<svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="33"/><circle cx="38" cy="38" r="33" pathLength="100" stroke-dasharray="100"/></svg><span></span>';e.lastChild.textContent=Q.left;e.querySelectorAll('circle')[1].style.strokeDashoffset=100-Math.min(1,Q.left/S.timer)*100}e.classList.toggle('low',Q.left<=5)}}
+function tickStart(){clearInterval(tid);if(!S.timer)return;tid=setInterval(()=>{if(!Q||!Q.open)return clearInterval(tid);Q.left--;clock();if(Q.left<=0){clearInterval(tid);if(Q.opts)reveal();else toast('時間到！可以判定，或按「重新倒數」再挑戰一次')}},1000)}
+function life(k){const t=S.teams[S.turn];if(k==='retry')return retry();if(!Q||!Q.open||!LK.includes(k)||!(t.life[k]>0))return;
+  if(!Q.opts&&(k==='half'||k==='poll'))return;if(k==='half'&&Q.cut||k==='double'&&(Q.dbl||!S.shop)||k==='time'&&!S.timer)return;
+  if(k==='half')Q.cut=shuffle([0,1,2,3].filter(i=>i<Q.opts.length&&i!==Q.ci)).slice(0,Math.max(1,Q.opts.length-2));
+  if(k==='poll'){const n=Q.opts.map(()=>0);Object.values(Q.live).forEach(a=>a&&n[a.o]!==undefined&&n[a.o]++);const s=n.reduce((a,b)=>a+b,0);if(s<3)return toast('至少要 3 個人作答後才能看');Q.poll=n.map(x=>Math.round(x/s*100))}
+  if(k==='time'){const z=Q.left<=0;Q.left=Math.max(0,Q.left)+15;clock();if(z)tickStart()}
+  if(k==='double')Q.dbl=true;
+  t.life[k]--;save();toast(t.name+'使用「'+TOOL[k].n+'」'+(k==='time'||k==='double'?'！':'，結果只顯示在該隊手機'));$('lfs').innerHTML=lifeBtns(t);side();publish()}
+function close(){Q.open=false;clearInterval(tid);clearTimeout(autoT);if(offA){offA();offA=null}clock()}
+const worth=i=>i===S.turn?Q.v*(Q.dbl?2:1):Q.only?0:Q.v/2;
+/* 金幣：過關依分數等級 20～60，其他隊過關一半，沒過關也有 5 枚安慰獎 */
+function pay(i,pass){if(!S.shop||(Q.only&&i!==S.turn))return 0;const f=20+10*Math.max(0,VAL.indexOf(Q.v)),n=pass?(i===S.turn?f:f/2):5;S.teams[i].coin+=n;return n}
+function settle(){S.teams.forEach((t,i)=>{const w=Q.win.includes(i);if(w)up(i);pay(i,w)})}
+function setS(t,n){t.score=Math.max(0,Math.min(1e6,n));t.rung=rungOf(t.score)}
+function up(i){const t=S.teams[i],b=t.score;setS(t,b+worth(i));return t.score-b}
+function reveal(){if(!Q||!Q.open||!Q.opts)return;close();
+  document.querySelectorAll('.ops li').forEach(e=>{const i=+e.dataset.x;e.className=i===Q.ci?'right':'dim';if(net())e.lastChild.textContent=Object.values(Q.live).filter(a=>a&&+a.o===i).length+' 人'});
+  const why=Q.q.note?`<p class="why">${esc(Q.q.note)}</p>`:'';
+  if(!net()){Q.solo=true;$('aft').innerHTML=why+`<p style="margin-top:16px"><strong>點選答對的隊伍</strong></p><div class="res">${S.teams.map((t,i)=>`<button data-win="${i}" aria-pressed="false">${tokSVG(i)}<span><strong>${esc(t.name)}</strong>得 ${fmt(worth(i))} 分</span></button>`).join('')}</div><div class="acts"><button class="go" data-do="next">繼續</button><span id="rt">${canRetry()?`<button class="ghost" data-life="retry">${TOOL.retry.i}使用再挑戰卡</button>`:''}</span></div>`;return}
+  let bad=0,all=0;
+  const rows=S.teams.map((t,i)=>{const m=inTeam(i).filter(([k,p])=>isOn(p)||Q.live[k]);let r=0;
+    m.forEach(([k,p])=>{const a=Q.live[k],ok=!!a&&+a.o===Q.ci,s=S.stats[k]||(S.stats[k]={n:0,r:0,blank:0,seat:p.seat,name:p.name,team:i});s.name=p.name;s.team=i;s.n++;if(ok){s.r++;r++}else if(!a)s.blank++;all++;if(!ok)bad++});
+    const pass=m.length>0&&r*2>=m.length,g=pass?up(i):0,c=m.length?pay(i,pass):0;return{t,i,r,m:m.length,pass,g,c}});Q.lost=!rows[S.turn].pass;
+  if(all)S.miss[Q.q.q]={bad,all,a:Q.q.a};Q.gain=rows.map(r=>r.g);Q.pay=rows.map(r=>r.c);
+  $('aft').innerHTML=why+`<ul class="res">${rows.map(x=>`<li class="${x.pass?'up':''}">${tokSVG(x.i)}<span><strong>${esc(x.t.name)} ${x.r}/${x.m} 人答對</strong>${Q.only&&x.i!==S.turn?'這題不計分':x.pass?(x.g?`過關，得 ${fmt(x.g)} 分${Q.dbl&&x.i===S.turn?'（雙倍）':''}`:'過關，已經登頂'):x.m?'未達一半，不得分':'沒有隊員在線'}${x.c?`<br>金幣 +${x.c}`:''}</span></li>`).join('')}</ul><div class="acts"><button class="go" data-do="next">繼續</button>${canRetry()?`<button class="ghost" data-life="retry">${TOOL.retry.i}使用再挑戰卡</button>`:''}</div>`;
+  save();side();publish()}
+function next(){if(!Q)return;if(Q.solo)settle();const top=S.teams.some(t=>t.rung>=10);
+  Q=null;S.n++;S.turn=(S.turn+1)%S.teams.length;save();
+  if(top||S.n>=S.max||!left()){S.phase='over';render();setTimeout(over,1500)}else{render();if(S.mode==='demo'&&S.shop&&Math.random()<.4)setTimeout(()=>{const i=1+Math.random()*(S.teams.length-1)|0,o=TOOLS.filter(x=>x.k!=='swipe'&&x.c<=S.teams[i].coin);if(o.length&&!$('ov').classList.contains('open'))buy(i,shuffle(o)[0].k)},1500)}}
+function judge(ok){close();const g=ok?up(S.turn):0;pay(S.turn,ok);Q.gain=S.teams.map((t,i)=>i===S.turn?g:0);next()}
+
+/* ---------- 道具商店 ---------- */
+let shopT=0,undo=[];
+const lead=i=>{const o=S.teams.map((t,j)=>({j,s:t.score})).filter(x=>x.j!==i&&x.s>0).sort((a,b)=>b.s-a.s)[0];return o&&o.s>=S.teams[i].score?o.j:-1};
+function why(i,k){const t=S.teams[i];if(t.coin<TOOL[k].c)return'金幣不夠';if(k==='swipe'&&lead(i)<0)return'你們已經是第一名';return''}
+function buy(i,k,who=''){if(!S.shop||S.phase!=='play'||(Q&&Q.open)||!Object.hasOwn(TOOL,k)||!S.teams[i])return;const no=why(i,k),t=S.teams[i];if(no)return toast(t.name+'：'+no);
+  undo.push(S.teams.map(x=>({coin:x.coin,score:x.score,life:{...x.life}})));t.coin-=TOOL[k].c;let m=t.name+(who?' '+who+' ':'')+'買了「'+TOOL[k].n+'」';
+  if(k==='swipe'){const o=S.teams[lead(i)],n=Math.max(1,Math.round(o.score*.1));setS(o,o.score-n);setS(t,t.score+n);m=t.name+'從'+o.name+'搶走 '+fmt(n)+' 分！'}else t.life[k]=(t.life[k]||0)+1;
+  save();toast(m);side();pawns();publish();if($('shopU'))shopUI()}
+function shopUI(){const t=S.teams[shopT]||S.teams[shopT=0];
+  modal(`<h2>道具商店</h2><p>選隊伍，再點要買的道具。學生也可以在自己的手機上買。</p><div class="pt" id="shopU">${S.teams.map((x,i)=>`<button data-st="${i}" class="${i===shopT?'on':''}">${tokSVG(i)}${esc(x.name)}${COIN}${x.coin}</button>`).join('')}</div>
+<div class="gds">${TOOLS.map(x=>{const no=why(shopT,x.k);return `<button data-buy="${x.k}" ${no?'disabled':''}>${x.i}<span><strong>${x.n}</strong>${x.d}</span><span class="pr">${COIN}${x.c}<small>${no||(x.k==='swipe'?'立刻使用':'已有 '+(t.life[x.k]||0)+' 個')}</small></span></button>`}).join('')}</div>
+<div class="acts"><button class="go" data-do="x">關閉</button>${undo.length?'<button class="ghost" data-do="undo">退回上一筆購買</button>':''}</div>`)}
+function undoBuy(){const u=undo.pop();if(!u)return;u.forEach((x,i)=>{const t=S.teams[i];t.coin=x.coin;t.life=x.life;setS(t,x.score)});save();side();pawns();publish();toast('已退回上一筆購買');shopUI()}
+
+/* ---------- 連線 ---------- */
+function detach(){offs.forEach(f=>f());offs=[];if(offA)offA();offA=null;P={}}
+function attach(){detach();seenReq=undefined;const bad=()=>toast('讀不到房間資料，請檢查 Firebase 規則');
+  offs.push(DB.on(path('players'),v=>{P={};Object.entries(v||{}).forEach(([k,p])=>{if(p&&typeof p==='object'&&S.teams[+p.team])P[k]={...p,seat:String(p.seat??'').slice(0,4),name:String(p.name??'').slice(0,10)}});side();const c=$('cnt');if(c&&Q)c.textContent=count();const j=$('jc');if(j)j.textContent=Object.keys(P).length+' 人已加入'},bad));
+  offs.push(DB.on(path('roll'),v=>{const n=v&&v.n;if(seenReq===undefined){seenReq=n||null;return}if(!v||n===seenReq)return;seenReq=n;
+    if(S.phase!=='play'||!P[v.key])return;if(v.act==='buy')return buy(+P[v.key].team,String(v.v),P[v.key].name);if(+P[v.key].team!==S.turn)return;if(v.act==='pick'&&!$('ov').classList.contains('open')){const a=String(v.v).split('|');ask(a[0],+a[1])};if(v.act==='life')life(String(v.v))},bad))}
+async function makeRoom(){for(let i=0;i<8;i++){const c=String(1000+(Math.random()*9000|0));const old=await DB.get('rooms/'+c+'/meta').catch(()=>null);if(old&&Date.now()-old.created<864e5)continue;
+  await DB.set('rooms/'+c,{meta:{created:Date.now()},state:{phase:'setup',t:Date.now(),turn:0,teams:S.teams.map(t=>({name:t.name,rung:0,score:0,stars:0,pos:0}))}});return c}throw 0}
+const url=()=>{const u=new URL('quiz-student.html',location.href);u.hash='';u.search='?room='+S.room;return u.href};
+async function joinUI(){modal(`<h2>用手機加入擂台</h2><p>掃描 QR code，或打開網址輸入代碼。選隊伍，填座號和姓名就能登入。</p><div class="join"><div id="qr"></div><div><div class="code">${esc(S.room)}</div><p class="url">${esc(url().split('?')[0])}</p><p><strong id="jc">${Object.keys(P).length} 人已加入</strong></p></div></div><div class="acts"><button class="go" data-do="x">進入擂台</button></div>`);
+  try{if(!window.QRCode)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js');if($('qr'))new QRCode($('qr'),{text:url(),width:220,height:220})}catch(e){}}
+
+/* ---------- 示範：模擬學生 ---------- */
+function demoBots(){const N='小明 小華 小美 小強 小安 小玲 小傑 小婷 小宇 小晴 小文 小凱 小雯 小豪 小恩 小潔 小睿 小晨 小希 小樂 小庭 小言 小光 小雅'.split(' ');bots=[];
+  for(let i=0;i<S.teams.length*4;i++){const seat=i+2,k='s'+seat;bots.push({k,skill:.45+(i*7%11)/22,off:i===6,away:i===9});DB.set(path('players/'+k),{seat:String(seat),name:N[i%24],team:i%S.teams.length,on:i!==6,vis:i!==9})}}
+function botAnswer(){const id=Q.id,ci=Q.ci,n=Q.opts.length;bots.forEach(b=>{if(b.off||(b.away&&Math.random()<.6))return;setTimeout(()=>{if(Q&&Q.id===id&&Q.open)DB.set(path('answers/'+id+'/'+b.k),{o:Math.random()<b.skill?ci:(ci+1+(Math.random()*(n-1)|0))%n,t:Date.now()})},1500+Math.random()*11000)})}
+const kid=new Map();
+addEventListener('message',async e=>{const f=$('phf'),m=e.data;if(!f||e.source!==f.contentWindow||!m||S.mode!=='demo'||!DB)return;const post=x=>f.contentWindow&&f.contentWindow.postMessage(x,'*');
+  if(m.op==='hello'){kid.forEach(o=>o());kid.clear();return post({op:'init',room:S.room})}
+  if(typeof m.p!=='string'||!m.p.startsWith('rooms/'+S.room))return;
+  if(m.op==='get')post({op:'r',id:m.id,v:await DB.get(m.p)});if(m.op==='set')DB.set(m.p,m.v);if(m.op==='update')DB.update(m.p,m.v);
+  if(m.op==='on')kid.set(m.id,DB.on(m.p,v=>post({op:'v',id:m.id,v})));if(m.op==='off'){kid.get(m.id)?.();kid.delete(m.id)}});
+
+/* ---------- 視窗 ---------- */
+function modal(h){$('card').innerHTML=h;$('ov').classList.add('open');$('card').querySelector('button,select')?.focus({preventScroll:true})}
+const shut=()=>{$('ov').classList.remove('open');$('card').innerHTML=''};
+function setup(){detach();clearInterval(tid);clearTimeout(autoT);Q=null;S.phase='setup';S.teams=[];$('phone').hidden=true;$('phf').removeAttribute('src');render();let g=null;try{g=JSON.parse(store.get(GK))}catch(e){}
+  const re=g&&g.phase==='play'&&g.mode!=='demo'&&LESSONS.some(l=>l.name===g.bank)&&(g.mode==='solo'||REAL);
+  modal(`<div id="hero">${scene(SKIN)}<h2>百萬擂台</h2></div><p>輪到的隊伍從題板自己選類別和分數，全班一起作答。隊員有一半以上答對就得分，分數越高題目越難，每格只能選一次。先到 100 萬，或題數用完時分數最高的隊伍獲勝。</p>
+<div class="f"><span>主題</span><div class="thm">${Object.keys(SKINS).map(k=>`<button data-skin="${k}" class="${k===SKIN?'on':''}"><svg viewBox="4 6 92 62" aria-hidden="true">${SKY[k]}</svg>${SKINS[k].label}</button>`).join('')}</div></div>
+<div class="f"><span>隊伍數</span><div class="seg">${[2,3,4,5,6].map(n=>`<button data-n="${n}" class="${n===nT?'on':''}">${n}</button>`).join('')}</div></div><div id="names"></div>
+<div class="row"><label class="f">題庫<select id="sB">${LESSONS.map(l=>`<option>${esc(l.name)}</option>`).join('')}</select></label>
+<label class="f">題數<select id="sM"><option value="8">8 題</option><option value="12" selected>12 題</option><option value="16">16 題</option><option value="24">24 題</option></select></label>
+<label class="f">作答時間<select id="sT"><option value="20">20 秒</option><option value="30" selected>30 秒</option><option value="45">45 秒</option><option value="60">60 秒</option><option value="0">不計時</option></select></label></div>
+<div class="row"><label class="f">道具商店<select id="sS"><option value="1">開啟（答題賺金幣，買道具）</option><option value="0">關閉</option></select></label>
+<label class="f">進行方式<select id="sW">${REAL?'<option value="net">學生用手機登入作答</option>':''}<option value="demo">示範（模擬學生）</option><option value="solo">只用投影，不用手機</option></select></label></div>
+${NETERR?`<p style="color:var(--red);margin-top:10px">${esc(NETERR)}</p>`:''}${LESSONS.length?'':'<p style="color:var(--red);margin-top:10px">讀不到 questions.txt，請把它和這個網頁放在同一個資料夾。</p>'}
+<div class="acts"><button class="go" id="st" ${LESSONS.length?'':'disabled'}>開始</button>${re?'<button class="ghost" id="resume">繼續上次的遊戲</button>':''}</div>`);names()}
+function names(){const old=[...document.querySelectorAll('#names input')].map(e=>e.value),def=Object.values(SKINS).flatMap(k=>k.names);
+  $('names').innerHTML=Array.from({length:nT},(_,i)=>`<label>${tokSVG(i)}<input id="nm${i}" maxlength="10" aria-label="第 ${i+1} 隊名稱" value="${esc(old[i]&&!def.includes(old[i])?old[i]:SK().names[i])}"></label>`).join('')}
+async function start(){const mode=$('sW').value,b=LESSONS.find(l=>l.name===$('sB').value);$('st').disabled=true;
+  S={phase:'play',teams:Array.from({length:nT},(_,i)=>({name:$('nm'+i).value.trim()||SK().names[i],rung:0,score:0,coin:50,life:{half:1,poll:1,time:1,double:0,retry:0}})),turn:0,n:0,max:+$('sM').value,timer:+$('sT').value,shop:$('sS').value==='1',used:[],cells:[],mode,skin:SKIN,bank:b.name,stats:{},miss:{}};
+  BANK=b.qs;DB=mode==='net'?REAL:mode==='demo'?fakeDB():null;
+  if(DB)try{S.room=await makeRoom()}catch(e){S.room=null;S.mode='solo';toast('建立房間失敗，請檢查 Firebase 規則。先用投影模式')}
+  shut();if(net())attach();save();render();if(S.mode==='demo')demoBots();if(S.mode==='net')joinUI()}
+function resume(){S=JSON.parse(store.get(GK));skin(S.skin);BANK=LESSONS.find(l=>l.name===S.bank).qs;DB=S.mode==='net'?REAL:null;Q=null;shut();if(net())attach();render()}
+function over(){const r=S.teams.map((t,i)=>({...t,i})).sort((a,b)=>b.score-a.score),w=r.filter(t=>t.score===r[0].score);confetti(60);
+  modal(`<h2>${w.map(t=>esc(t.name)).join('、')}獲勝！</h2><div class="pod">${[r[1],r[0],r[2]].map((t,x)=>{if(!t)return'';const n=1+r.filter(y=>y.score>t.score).length;return `<div class="p${x===1?1:x===0?2:3}">${tokSVG(t.i)}<span>${esc(t.name)}</span><i>${n}<small>${fmt(t.score)}</small></i></div>`}).join('')}</div><ol class="rank">${r.slice(3).map(t=>`<li><b>${1+r.filter(x=>x.score>t.score).length}</b>${tokSVG(t.i)}<span>${esc(t.name)}</span><b>${fmt(t.score)}</b></li>`).join('')}</ol><div class="acts"><button class="go" data-do="again">再玩一次</button><button class="ghost" data-do="stat">看學生狀況</button><button class="ghost" data-do="x">看舞台</button></div>`)}
+function rowsS(){const m={...S.stats};Object.entries(P).forEach(([k,p])=>{if(!m[k])m[k]={n:0,r:0,blank:0,seat:p.seat,name:p.name,team:+p.team}});return Object.entries(m).map(([k,s])=>({k,...s,st:P[k]?memState(k,P[k])[1]||'在線':'離線'})).sort((a,b)=>a.team-b.team||a.seat-b.seat)}
+function stat(){const r=rowsS(),h=Object.entries(S.miss).filter(([,x])=>x.bad).sort((a,b)=>b[1].bad/b[1].all-a[1].bad/a[1].all).slice(0,6);
+  modal(`<h2>學生狀況</h2>${r.length?`<p>這個畫面有個人答對率，投影時請留意。</p><table><thead><tr><th>隊伍</th><th>學生</th><th>目前</th><th>答對</th><th>沒作答</th></tr></thead><tbody>${r.map(s=>`<tr><td>${esc(S.teams[s.team]?.name)}</td><td>${esc(s.seat)} ${esc(s.name)}</td><td>${s.st}</td><td>${s.n?`${s.r}/${s.n}（${Math.round(s.r/s.n*100)}%）`:'尚無'}</td><td>${s.blank} 題</td></tr>`).join('')}</tbody></table>`:'<p>學生用手機登入後，這裡會列出每個人的狀態和答對率。</p>'}
+${h.length?`<h3>最常答錯的題目</h3><table><tbody>${h.map(([q,x])=>`<tr><td class="en">${esc(q)}<br><strong>${esc(x.a)}</strong></td><td style="white-space:nowrap">${x.bad}/${x.all} 人答錯</td></tr>`).join('')}</tbody></table>`:''}
+<div class="acts"><button class="go" data-do="x">關閉</button>${r.length?'<button class="ghost" data-do="copy">複製成績（可貼到試算表）</button>':''}</div>`)}
+/* ---------- 獨立倒數時鐘：與題目計時互不影響 ---------- */
+let ck={len:+store.get('million-show-clock')||30,left:0,end:0,run:false,id:0},au;
+const tone=(f,d)=>{try{au=au||new AudioContext();const o=au.createOscillator(),g=au.createGain();o.frequency.value=f;g.gain.setValueAtTime(.18,au.currentTime);g.gain.exponentialRampToValueAtTime(.001,au.currentTime+d);o.connect(g).connect(au.destination);o.start();o.stop(au.currentTime+d)}catch(e){}};
+function ckDraw(){const n=Math.ceil(ck.left/1000-.02),f=ck.left<=0;$('ckn').textContent=f?'時間到':n;$('ckc').style.strokeDashoffset=100-ck.left/ck.len/10;$('clk').classList.toggle('low',!f&&n<=5);$('clk').classList.toggle('fin',f);$('ckp').textContent=ck.run?'暫停':'開始';$('ckp').disabled=f;
+  $('cks').innerHTML=[10,20,30,60,90].map(s=>`<button data-ck="${s}" class="${s===ck.len?'on':''}" aria-label="${s} 秒">${s}</button>`).join('')}
+function ckTick(){const o=Math.ceil(ck.left/1000);ck.left=Math.max(0,ck.end-Date.now());const n=Math.ceil(ck.left/1000);$('ckn').textContent=n;$('ckc').style.strokeDashoffset=100-ck.left/ck.len/10;$('clk').classList.toggle('low',n<=5);if(n!==o&&n<=3&&n>0)tone(660,.15);if(ck.left<=0){ckStop();tone(880,.9);ckDraw()}}
+function ckStop(){clearInterval(ck.id);ck.run=false}
+function ckGo(reset){ckStop();if(reset)ck.left=ck.len*1000;ck.end=Date.now()+ck.left;ck.run=true;ck.id=setInterval(ckTick,100);ckDraw()}
+ck.left=ck.len*1000;ckDraw();
+$('ckh').onpointerdown=e=>{if(e.target.closest('button'))return;const c=$('clk'),r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;$('ckh').setPointerCapture(e.pointerId);
+  $('ckh').onpointermove=m=>{c.style.left=Math.max(4,Math.min(innerWidth-r.width-4,m.clientX-x))+'px';c.style.top=Math.max(4,Math.min(innerHeight-r.height-4,m.clientY-y))+'px';c.style.bottom='auto'};$('ckh').onpointerup=$('ckh').onpointercancel=()=>{$('ckh').onpointermove=null}};
+let arm;const twice=(b,f)=>{if(arm===b){arm=null;f();return}arm=b;const o=b.textContent;b.textContent='再按一次確認';setTimeout(()=>{if(arm===b)arm=null;b.textContent=o},3000)};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+  if(d.cat)return ask(d.cat,+d.v);if(d.life)return life(d.life);if(d.st){shopT=+d.st;return shopUI()}if(d.buy)return buy(shopT,d.buy);if(b.id==='shopb'){shopT=S.turn;return shopUI()}
+  if(d.win){const i=+d.win,on=!Q.win.includes(i);Q.win=on?[...Q.win,i]:Q.win.filter(x=>x!==i);b.classList.toggle('up',on);b.setAttribute('aria-pressed',on);$('rt').hidden=!canRetry();return}
+  if(d.adj){const t=S.teams[+d.adj];undo=[];setS(t,TH[Math.max(0,Math.min(10,+d.d<0&&t.score>TH[t.rung]?t.rung:t.rung+ +d.d))]);save();side();pawns();publish();return}
+  if(d.skin){store.set(SKK,d.skin);skin(d.skin);document.querySelectorAll('[data-skin]').forEach(x=>x.tagName==='BUTTON'&&x.classList.toggle('on',x===b));return names()}
+  if(d.n){nT=+d.n;document.querySelectorAll('[data-n]').forEach(x=>x.classList.toggle('on',x===b));return names()}
+  const A={reveal,next,undo:undoBuy,again2(){if(!Q||!Q.open)return;Q.left=S.timer;tickStart();clock();toast('重新倒數 '+S.timer+' 秒')},win:()=>judge(true),lose:()=>judge(false),x:shut,again:setup,stat,copy(){const t='隊伍\t座號\t姓名\t答對\t作答題數\t沒作答\n'+rowsS().map(s=>[S.teams[s.team]?.name,s.seat,s.name,s.r,s.n,s.blank].map(v=>String(v??'').replace(/^[=+\-@]/,"'$&")).join('\t')).join('\n');navigator.clipboard.writeText(t).then(()=>toast('已複製'),()=>toast('瀏覽器不允許複製'))}};
+  if(d.do)return A[d.do]();
+  if(b.id==='ckopen'){$('clk').hidden=!$('clk').hidden;return}if(b.id==='ckx'){$('clk').hidden=true;ckStop();ckDraw();return}if(b.id==='ckr')return ckGo(true);if(b.id==='ckp'){if(ck.run){ckStop();ckDraw()}else ckGo(false);return}
+  if(d.ck){ck.len=+d.ck;store.set('million-show-clock',d.ck);return ckGo(true)}
+  if(b.id==='st')start();if(b.id==='resume')resume();if(b.id==='stat')stat();if(b.id==='qrb')S.mode==='demo'?toast('示範模式請用「試用學生手機」'):joinUI();
+  if(b.id==='end'&&S.phase==='play')twice(b,()=>{if(Q&&Q.open)close();Q=null;S.phase='over';save();render();over()});if(b.id==='new')twice(b,setup);
+  if(b.id==='mine'){if(!$('phf').src)$('phf').src='quiz-student.html';$('phone').hidden=false}if(b.id==='phx')$('phone').hidden=true});
+(async()=>{const d=new Date(),st=store.get(SKK);skin(SKINS[st]?st:'pets');side();
+  await Promise.all([fetch('questions.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{LESSONS=parse(t)}).catch(()=>{}),realDB().then(x=>{REAL=x}).catch(e=>{NETERR=e.message.startsWith('http')?'連線元件載入失敗，目前不能用手機登入。':e.message})]);setup()})();
+}
+</script>
+</body>
+</html>

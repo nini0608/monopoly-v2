@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>百萬擂台 學生登入</title>
+<meta name="claude:search" content="分組百萬闖關問答的學生手機畫面。輸入房間代碼，選隊伍，填座號和姓名登入，再選類別和分數、作答和使用救援，可看到自己隊伍的分數。">
+<style>
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:18px/1.5 var(--ff);position:relative;z-index:0;--sh:52vh}
+h1,h2,p{margin:0}button,input{font:inherit;color:inherit;min-height:52px;border-radius:14px;width:100%}
+button{border:0;cursor:pointer;padding:8px 14px;background:var(--soft)}button:disabled{opacity:.4;cursor:default}
+input{border:1px solid var(--line);padding:8px 14px;background:#fff}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}[hidden]{display:none!important}
+#hd{display:flex;align-items:center;gap:12px;margin:14px 16px 0;padding:10px 16px 10px 10px;background:#fff;border-radius:20px}#hd .tok{width:52px;flex:none}#hd span{flex:1;line-height:1.35;color:var(--mut);font-size:16px}#hd strong{font-size:20px;color:var(--ink)}#hd b{font-size:27px;font-variant-numeric:tabular-nums}
+.ttl{width:max-content;margin:9vh auto 0;font-size:38px;line-height:1.25;letter-spacing:.12em;background:#fff;border-radius:99px;padding:.12em .7em .16em .8em}
+main{background:#fff;border-radius:24px;margin:14px 16px 24px;padding:22px 18px;display:grid;gap:14px;max-width:560px}
+@media(min-width:600px){main,#hd{margin-inline:auto;width:560px}}
+h2{font-size:25px;line-height:1.4}label{display:grid;gap:5px}.go{background:var(--main);color:#fff;font-size:21px;min-height:56px}
+.tm{display:flex;align-items:center;gap:8px;text-align:left;padding:7px 9px;line-height:1.25}.tm svg{width:46px;flex:none}.tm.on{box-shadow:0 0 0 3px var(--acc)}
+.op{display:flex;gap:14px;align-items:center;text-align:left;font-size:21px;line-height:1.3;min-height:68px;padding:9px 14px 9px 11px;border-radius:18px;opacity:1!important}
+.op i{flex:none;font-style:normal;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--main);display:grid;place-items:center;font-size:21px}.op em{margin-left:auto;font-style:normal;font-size:18px}
+.op.me{background:var(--main);color:#fff}.op.cut{opacity:.25!important}.op.right{background:var(--ok);color:#fff}.op.right i{color:var(--ok)}.op.wrong{background:#f7dcd8;color:#8b2f25}
+.bd{display:grid;grid-template-columns:1.150fr repeat(5,1fr);gap:5px;margin-inline:-6px}.bd b{display:grid;place-items:center;font-size:17px;color:var(--c)}
+.cat{font-size:16px;white-space:nowrap;padding:0;border-radius:11px}.cat[data-cat$="|1"]{background:color-mix(in srgb,var(--main) 15%,var(--soft))}.cat[data-cat$="|2"]{background:color-mix(in srgb,var(--main) 32%,var(--soft))}.cat[data-cat$="|3"]{background:color-mix(in srgb,var(--main) 76%,var(--soft));color:#fff}.cat[data-cat$="|4"]{background:var(--main);color:#fff}
+.cat:disabled{background:none!important;color:#b4bdc4!important;opacity:1;box-shadow:inset 0 0 0 1px var(--line);text-decoration:line-through}
+.lf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.lf button{display:flex;align-items:center;gap:9px;text-align:left;font-size:15px;line-height:1.3;padding:7px 9px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}.ic{width:34px;height:34px}
+.sh{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:10px}.sh h2{display:flex;align-items:center}.sh h2 span{margin-left:auto;display:flex;align-items:center;gap:6px}.sh p{color:var(--mut);font-size:16px}
+.gd{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;background:#fff;box-shadow:inset 0 0 0 1px var(--line);padding:9px 12px 9px 9px;font-size:15px;line-height:1.4;color:var(--mut)}.gd .ic{width:48px;height:48px}.gd strong{display:block;font-size:18px;color:var(--ink)}.gd em{font-size:18px;font-style:normal;display:flex;gap:5px;align-items:center;color:var(--ink)}.gd.arm{background:color-mix(in srgb,var(--acc) 16%,#fff);box-shadow:inset 0 0 0 2.500px var(--acc)}
+#er{color:#a8321f}.big{font-size:27px;line-height:1.35}
+</style>
+</head>
+<body>
+<div id="scene"></div><div id="hd" hidden></div><h1 class="ttl" id="ttl">百萬擂台</h1><main id="m"><p>連線中…</p></main>
+<script src="firebase-config.js"></script>
+<script src="quiz-common.js"></script>
+<script>
+{
+const cel=new Set();let DB,room='',me=null,V=null,team=-1,sent={},offs=[];const LK='million-show-me',LIFE=['half','poll','time','double'];let armT='';
+const tok=store.get('million-show-dev')||Math.random().toString(36).slice(2);store.set('million-show-dev',tok);
+skin('pets');
+/* 在老師頁的示範手機裡：透過 postMessage 使用老師頁的假資料庫 */
+function kidDB(){return new Promise(ok=>{if(parent===self)return ok(null);const w=new Map();let n=0;const t=setTimeout(()=>ok(null),1500),post=x=>parent.postMessage(x,'*');
+  addEventListener('message',e=>{if(e.source!==parent||!e.data)return;const m=e.data;if(m.op==='init'){clearTimeout(t);room=String(m.room);ok({get:p=>new Promise(r=>{const id=++n;w.set(id,v=>{w.delete(id);r(v)});post({op:'get',id,p})}),set:async(p,v)=>post({op:'set',p,v}),update:async(p,v)=>post({op:'update',p,v}),on(p,f){const id=++n;w.set(id,f);post({op:'on',id,p});return()=>{w.delete(id);post({op:'off',id})}},bye(){},demo:true})}
+    else if(w.has(m.id))w.get(m.id)(m.v)});post({op:'hello'})})}
+const pth=p=>'rooms/'+room+'/'+p;
+function err(t){const e=$('er');if(e)e.textContent=t}
+function codeUI(t=''){$('hd').hidden=true;$('ttl').hidden=false;$('m').innerHTML=`<h2>登入</h2><form id="f" style="display:grid;gap:14px"><label>房間代碼<input id="rc" inputmode="numeric" maxlength="4" autocomplete="off" value="${esc(room)}"></label><button class="go">下一步</button></form><p id="er" role="alert">${esc(t)}</p>`;
+  $('f').onsubmit=e=>{e.preventDefault();room=$('rc').value.trim();find()}}
+async function find(auto){if(!/^\d{4}$/.test(room))return codeUI(room?'代碼是 4 個數字':'');let s;try{s=await DB.get(pth('state'))}catch(e){return codeUI('連線失敗，請再試一次')}
+  if(!s||!s.teams)return codeUI('找不到這個房間，請再看一次代碼');skin(s.skin);
+  if(auto)try{const o=JSON.parse(store.get(LK));if(o&&o.room===room){const p=await DB.get(pth('players/'+o.key));if(p&&p.dev===tok)return enter(o.key,p)}}catch(e){}
+  $('m').innerHTML=`<h2>選隊伍登入</h2><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px">${s.teams.map((t,i)=>`<button class="tm" data-t="${i}">${tokSVG(i)}${esc(t.name)}</button>`).join('')}</div><form id="f" style="display:grid;gap:14px"><label>座號<input id="se" inputmode="numeric" maxlength="2" autocomplete="off"></label><label>姓名或暱稱<input id="na" maxlength="10" autocomplete="off"></label><button class="go" id="go">登入</button></form><p id="er" role="alert"></p>`;
+  document.querySelectorAll('.tm').forEach(b=>b.onclick=()=>{team=+b.dataset.t;document.querySelectorAll('.tm').forEach(x=>x.classList.toggle('on',x===b))});team=-1;
+  $('f').onsubmit=async e=>{e.preventDefault();const seat=Number($('se').value),name=$('na').value.trim();if(team<0)return err('請先選隊伍');if(!(seat>0&&seat<100))return err('請輸入座號');if(!name)return err('請輸入姓名或暱稱');
+    $('go').disabled=true;try{const key='s'+seat,p=await DB.get(pth('players/'+key));if(p&&p.on!==false&&p.dev!==tok){$('go').disabled=false;return err(seat+' 號已經在別的裝置登入了')}
+      const q={seat:String(seat),name,team,on:true,vis:true,dev:tok};await DB.set(pth('players/'+key),q);store.set(LK,JSON.stringify({room,key}));enter(key,q)}catch(x){$('go').disabled=false;err('登入失敗，請再試一次')}}}
+function skin(k){SKIN=SKINS[k]?k:'pets';if(document.documentElement.dataset.skin!==SKIN||!$('scene').firstChild)$('scene').innerHTML=scene(SKIN);document.documentElement.dataset.skin=SKIN}
+const pres=()=>{if(me)DB.update(pth('players/'+me.key),{on:true,vis:DB.demo||!document.hidden}).catch(()=>{})};
+function enter(key,p){offs.forEach(f=>f());offs=[];me={...p,key};
+  if(DB.demo)pres();else offs.push(DB.on('.info/connected',v=>{if(v){DB.bye(pth('players/'+key),{on:false});pres()}}));
+  offs.push(DB.on(pth('players/'+key),v=>{if(v&&v.dev!==tok){offs.forEach(f=>f());offs=[];me=null;codeUI('這個座號已在別的裝置登入')}}));
+  offs.push(DB.on(pth('state'),v=>{if(me&&v&&v.teams){V=v;skin(v.skin);draw()}}))}
+document.addEventListener('visibilitychange',pres);
+const req=(act,v)=>DB.set(pth('roll'),{n:Date.now()+'-'+Math.random().toString(36).slice(2,7),key:me.key,team:+me.team,act,v});
+function shop(t){if(!V.shop)return'';const own=TOOLS.filter(x=>t.life?.[x.k]).map(x=>x.n+' '+t.life[x.k]).join('、');
+  return `<div class="sh"><h2>道具商店<span>${COIN}${+t.coin||0}</span></h2><p>金幣全隊共用，買之前先和隊友討論。</p>${TOOLS.map(x=>`<button class="gd ${armT===x.k?'arm':''}" data-b="${x.k}" ${(+t.coin||0)<x.c?'disabled':''}>${x.i}<span><strong>${armT===x.k?'再按一次購買':x.n}</strong>${x.d}</span><em>${COIN}${x.c}</em></button>`).join('')}${own?`<p>你們有：${own}</p>`:''}</div>`}
+function draw(){const t=V.teams[me.team]||{name:'',rung:0,life:{}},mine=V.turn===+me.team,q=V.q;$('hd').hidden=false;$('ttl').hidden=true;
+  $('hd').innerHTML=`${tokSVG(+me.team)}<span><strong>${esc(t.name)}</strong><br>${esc(me.seat)} 號 ${esc(me.name)}</span><b>${fmt(t.score)}</b>`;
+  let h='';
+  if(V.phase==='over'){const top=Math.max(...V.teams.map(x=>x.score||0));h=`<p class="big">${(t.score||0)===top?'恭喜，你們獲勝了！':'遊戲結束，辛苦了！'}</p><p>${esc(t.name)}最後得到 ${fmt(t.score)} 分。</p>`}
+  else if(V.phase!=='play')h='<p class="big">登入成功</p><p>等老師開始，請看大螢幕。</p>';
+  else if(!q)h=mine?`<h2>輪到你們隊！和隊友討論，選類別和分數</h2><div class="bd">${(V.pick||[]).map(c=>`<b style="--c:${/^#\w{6}$/.test(c.color)?c.color:'#333'}">${esc(c.cat)}</b>${VAL.map((n,i)=>`<button class="cat" style="--k:${i*24}%" data-cat="${esc(c.cat)}|${i}" aria-label="${esc(c.cat)} ${fmt(n)} 分" ${c.cells?.[i]?'':'disabled'}>${VN[i]}</button>`).join('')}`).join('')}</div>`:`<p class="big">準備下一題</p><p>${esc(V.teams[V.turn]?.name)}正在選題目。</p>`;
+  
+  else if(!q.opts)h=`<h2>${esc(q.text)}</h2><p>${mine?'這是你們隊的挑戰，請上台完成！':'這題由'+esc(V.teams[V.turn]?.name)+'挑戰。'}</p>`;
+  else{const a=sent[q.id],g=q.gain?.[me.team];h=`<p><strong>${esc(q.tag)} ${fmt(q.val)} 分題</strong></p><h2 style="white-space:pre-line">${esc(q.text).replace(/ {2,}(?=B:)/g,'\n')}</h2>${q.opts.map((o,i)=>{const c=q.open?(a===i?'me':mine&&q.cut?.includes(i)?'cut':''):i===q.correct?'right':a===i?'wrong':'';return `<button class="op ${c}" data-o="${i}" ${!q.open||a!==undefined||c==='cut'?'disabled':''}><i>${'ABCD'[i]}</i>${esc(o)}${mine&&q.poll?`<em>${+q.poll[i]}%</em>`:''}</button>`}).join('')}
+    ${q.open?(a!==undefined?'<p><strong>已送出，等大家作答。</strong></p>':mine?`<div class="lf">${LIFE.filter(k=>k!=='double'||V.shop).map(k=>`<button data-l="${k}" ${t.life?.[k]&&!(k==='double'&&q.dbl)&&!(k==='half'&&q.cut)?'':'disabled'}>${TOOL[k].i}<span>${TOOL[k].n}<br>剩 ${+t.life?.[k]||0}</span></button>`).join('')}</div>`:''):`<p class="big">${a===q.correct?'你答對了！':a===undefined?'這題沒有作答':'答錯了，看看正確答案'}</p><p>${g?`你們隊過關，得 ${fmt(g)} 分！`:q.only&&!mine?'這題是再挑戰，只有'+esc(V.teams[V.turn]?.name)+'計分。':'你們隊這題沒有得分。'}${q.pay?.[me.team]?` 金幣 +${+q.pay[me.team]}`:''}</p>${mine&&q.again?`<button class="go" data-l="retry">使用再挑戰卡</button>`:''}${q.note?`<p>${esc(q.note)}</p>`:''}`}`}
+  if(V.phase==='play'&&!q)h+=shop(t);
+  if($('m').dataset.h!==h){$('m').dataset.h=h;$('m').innerHTML=h;}}
+$('m').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||b.disabled||!me||!V)return;const d=b.dataset;
+  if(d.cat){b.disabled=true;req('pick',d.cat)}if(d.b){if(armT!==d.b){armT=d.b;draw();setTimeout(()=>{if(armT===d.b){armT='';draw()}},3500)}else{armT='';req('buy',d.b);draw()}return}if(d.l){b.disabled=true;req('life',d.l).then(()=>setTimeout(()=>{b.disabled=false},1500))}
+  if(d.o!==undefined&&V.q?.open&&sent[V.q.id]===undefined){const id=V.q.id;sent[id]=+d.o;draw();try{await DB.set(pth('answers/'+id+'/'+me.key),{o:+d.o,t:Date.now()})}catch(x){delete sent[id];draw()}}});
+(async()=>{DB=await kidDB();if(!DB)try{DB=await realDB()}catch(e){}
+  if(!DB){$('m').innerHTML='<h1>還不能連線</h1><p>請老師先完成 firebase-config.js 的設定。</p>';return}
+  if(!room)room=(new URLSearchParams(location.search).get('room')||'').trim();room?find(true):codeUI()})();
+}
+</script>
+</body>
+</html>
